@@ -1,0 +1,339 @@
+{% extends "base_header.html" %}
+
+{% block title %}Student Verification - CCS Voting System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+{% endblock %}
+
+{% block extra_styles %}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    background: linear-gradient(135deg, #764ba20%, #764ba2 100%);
+    display: flex;
+    flex-direction: column;
+    font-family: 'Poppins', sans-serif;
+}
+
+.page-content {
+    padding-top: 80px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 2rem;
+}
+
+.row {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.col-md-6 {
+    width: 100%;
+    max-width: 500px;
+    padding: 0 20px;
+}
+
+.card {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    background: white;
+}
+
+.card-header {
+    background: linear-gradient(135deg, #a00000 0%, #e67e00 100%);
+    color: white;
+    padding: 2rem;
+    border: none;
+}
+
+.card-header h3 {
+    font-weight: 700;
+    font-size: 1.8rem;
+    margin: 0;
+    text-align: center;
+}
+
+.card-header p {
+    margin: 0.5rem 0 0 0;
+    font-size: 0.9rem;
+    opacity: 0.95;
+    text-align: center;
+}
+
+.card-body {
+    padding: 2.5rem;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.75rem;
+    display: block;
+}
+
+.form-control {
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.form-control:focus {
+    border-color: #a00000;
+    box-shadow: 0 0 0 0.2rem rgba(160, 0, 0, 0.25);
+    outline: none;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mb-3 {
+    margin-bottom: 1.5rem;
+}
+
+.d-grid {
+    display: grid;
+    width: 100%;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #a00000, #e67e00);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    width: 100%;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(90deg, #8b0000, #cc6600);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(160, 0, 0, 0.3);
+    color: white;
+}
+
+.verification-info {
+    background: #f0f4ff;
+    border-left: 4px solid #667eea;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.verification-info strong {
+    color: #667eea;
+}
+
+.input-icon {
+    position: relative;
+}
+
+.input-icon i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a00000;
+    font-size: 1.1rem;
+}
+
+.input-with-icon {
+    padding-left: 2.8rem;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 3rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #a00000;
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.password-toggle:hover {
+    color: #e67e00;
+    transition: color 0.3s ease;
+}
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    border: none;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+@media (max-width: 768px) {
+    .page-content {
+        padding-top: 100px;
+        padding-bottom: 1rem;
+    }
+
+    .col-md-6 {
+        padding: 0 15px;
+    }
+
+    .card-body {
+        padding: 1.5rem;
+    }
+
+    .card-header h3 {
+        font-size: 1.4rem;
+    }
+
+    .btn-primary {
+        font-size: 1rem;
+        padding: 0.65rem 1.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .card-body {
+        padding: 1.25rem;
+    }
+
+    .card-header h3 {
+        font-size: 1.2rem;
+    }
+
+    .card-header p {
+        font-size: 0.8rem;
+    }
+
+    .form-control {
+        font-size: 16px;
+    }
+}
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="text-center mb-0">
+                    <i class="bi bi-check-circle-fill"></i> Email Verified
+                </h3>
+                <p>Look at your email for username and password</p>
+            </div>
+            <div class="card-body">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <div class="verification-info">
+                    <strong><i class="bi bi-info-circle"></i> Verified Email:</strong><br>
+                    {{ email }}
+                </div>
+
+                <form method="POST" action="{{ url_for('verification_login') }}">
+                    <input type="hidden" name="email" value="{{ email }}">
+
+                    <div class="mb-3">
+                        <label for="username" class="form-label">
+                            <i class="bi bi-person"></i> Username
+                        </label>
+                        <div class="input-icon">
+                            <i class="bi bi-person-fill"></i>
+                            <input type="text" 
+                                   class="form-control input-with-icon" 
+                                   id="username" 
+                                   name="username" 
+                                   placeholder="Enter username"
+                                   required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">
+                            <i class="bi bi-lock"></i> Password
+                        </label>
+                        <div class="input-icon" style="position: relative;">
+                            <i class="bi bi-lock-fill"></i>
+                            <input type="password" 
+                                   class="form-control input-with-icon" 
+                                   id="password" 
+                                   name="password" 
+                                   placeholder="Enter password"
+                                   style="padding-right: 2.8rem;"
+                                   required>
+                            <button type="button" class="password-toggle" onclick="togglePasswordVisibility()">
+                                <i class="bi bi-eye" id="passwordToggleIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-lg"></i> LOGIN
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function togglePasswordVisibility() {
+    const passwordInput = document.getElementById('password');
+    const toggleIcon = document.getElementById('passwordToggleIcon');
+    
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.classList.remove('bi-eye-slash');
+          toggleIcon.classList.add('bi-eye');
+    } else {
+        passwordInput.type = 'password';
+        toggleIcon.classList.remove('bi-eye');
+        toggleIcon.classList.add('bi-eye-slash');
+    }
+}
+</script>
+{% endblock %}

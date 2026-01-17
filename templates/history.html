@@ -1,0 +1,385 @@
+{% extends "base_header.html" %}
+
+{% block title %}SBO History - CCS Voting System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+{% endblock %}
+
+{% block extra_styles %}
+body {
+    background: white;
+    min-height: 100vh;
+   
+}
+
+.container-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 1rem;
+}
+
+.page-header {
+    text-align: center;
+    color: black;
+    margin-bottom: 1rem;
+}
+
+.page-header h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.page-header p {
+    font-size: 1.2rem;
+    opacity: 0.95;
+}
+
+.year-section {
+    background: white;
+    border-radius: 20px;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.year-header {
+    background: linear-gradient(135deg, #a00000 0%, #e68100 100%);
+    color: white;
+    padding: 2rem;
+    text-align: center;
+}
+
+.year-header h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.officers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    padding: 2rem;
+}
+
+.officer-card {
+    background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+    border-left: 5px solid #a00000;
+    padding: 1.5rem;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.officer-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(160, 0, 0, 0.15);
+    border-left-color: #e68100;
+}
+
+.officer-position {
+    font-size: 0.85rem;
+    color: #a00000;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.officer-name {
+    font-size: 1.1rem;
+    color: #333;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .page-header h1 {
+        font-size: 2rem;
+    }
+
+    .year-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .officers-grid {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    .officer-card {
+        padding: 1rem;
+    }
+}
+{% endblock %}
+
+{% block content %}
+<div class="container-main">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>
+            <i class="bi bi-people-fill"></i>
+            SBO Leadership History
+        </h1>
+        <p>Meet the dedicated officers who have served the College of Computer Studies</p>
+    </div>
+
+    <!-- 2022-2023 Section -->
+    <div class="year-section">
+        <div class="year-header">
+            <h2>SBO OFFICERS 2022-2023</h2>
+        </div>
+        <div class="officers-grid">
+            <div class="officer-card">
+                <div class="officer-position">President</div>
+                <div class="officer-name">Aj C. Dogillo</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Vice President for Internal and External Affairs (VPIEA)</div>
+                <div class="officer-name">Niela Marie P. Hosmillo</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Vice President for Budget and Finance Management (VPBFM)</div>
+                <div class="officer-name">Louie Jerome L. Roldan</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Secretary</div>
+                <div class="officer-name">Channa Marie Gabrielle B. Simbajon</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Assistant Secretary</div>
+                <div class="officer-name">Sharlyn Rancap</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Treasurer</div>
+                <div class="officer-name">Cyra May Calzado</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Assistant Treasurer</div>
+                <div class="officer-name">Gendrex Carandang</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Auditor</div>
+                <div class="officer-name">Honeylyn R. Wilson</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Student Operation Organizer (S.O.O) 1</div>
+                <div class="officer-name">Carl Angelo B. Perez</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Student Operation Organizer (S.O.O) 2</div>
+                <div class="officer-name">Jerico O. Morales</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Computer Science Representative 1</div>
+                <div class="officer-name">Miracle B. Adovas</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Computer Science Representative 2</div>
+                <div class="officer-name">Nicos M. Isorena</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Information Technology Representative 1</div>
+                <div class="officer-name">Jaedee Babe P. Acorda</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Information Technology Representative 2</div>
+                <div class="officer-name">John Paul Agudo</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Information System Representative 1</div>
+                <div class="officer-name">Glaizes P. Salisi</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Information System Representative 2</div>
+                <div class="officer-name">Lovely Rose L. Rebusa</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2023-2024 Section -->
+    <div class="year-section">
+        <div class="year-header">
+            <h2>SBO OFFICERS 2023-2024</h2>
+        </div>
+        <div class="officers-grid">
+            <div class="officer-card">
+                <div class="officer-position">President</div>
+                <div class="officer-name">Aj C. Dogillo</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Vice President for Internal and External Affairs (VPIEA)</div>
+                <div class="officer-name">Jhade Mariel E. Cayubit</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Vice President for Budget and Finance Management (VPBFM)</div>
+                <div class="officer-name">Miracle B. Adovas</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Secretary (Appointed)</div>
+                <div class="officer-name">Chris C. Cajipe</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Treasurer</div>
+                <div class="officer-name">Shane A. Florentino</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Auditor</div>
+                <div class="officer-name">Jericho O. Morales</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Public Information Officer (P.I.O)</div>
+                <div class="officer-name">Renan Ferrer</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Student Operation Organizer (S.O.O) 1</div>
+                <div class="officer-name">Jaedee Babe P. Acorda</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Student Operation Organizer (S.O.O) 2</div>
+                <div class="officer-name">Jake Martin C. Roca</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Computer Science Representative 1</div>
+                <div class="officer-name">Julian Prime SJ. Alvarez</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Computer Science Representative 2</div>
+                <div class="officer-name">Judd Prinze SJ. Alvarez</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Information Technology Representative 1</div>
+                <div class="officer-name">Jimuel Tongohan</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Information Technology Representative 2</div>
+                <div class="officer-name">John Vincent Abulencia</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Information System Representative 1</div>
+                <div class="officer-name">Jhay-V Susondoncillo</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Information System Representative 2</div>
+                <div class="officer-name">Jenalyn Conception</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Codex Director</div>
+                <div class="officer-name">Alyssa Paula Ponce</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Graphicos Director</div>
+                <div class="officer-name">Reydel Y. Dorado</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Netac Director</div>
+                <div class="officer-name">Rafaela Zalud Aguilar</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Robotix Director</div>
+                <div class="officer-name">Karen B. Oabel</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Source Code Director</div>
+                <div class="officer-name">Ar-jay Malabanan</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2025-2026 Section -->
+    <div class="year-section">
+        <div class="year-header">
+            <h2>SBO OFFICERS 2025-2026</h2>
+        </div>
+        <div class="officers-grid">
+            <div class="officer-card">
+                <div class="officer-position">President</div>
+                <div class="officer-name">Iya Jhamae P. Rementilla</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Vice President for Internal and External Affairs (VPIEA)</div>
+                <div class="officer-name">Sofia Alezandra G. Vicuña</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Vice President for Budget and Finance Management (VPBFM)</div>
+                <div class="officer-name">Elize Gabrielle S. Susa</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Secretary (Appointed)</div>
+                <div class="officer-name">Rayver C. Sumadsad</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Treasurer</div>
+                <div class="officer-name">Randelle R. Panguito</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Auditor</div>
+                <div class="officer-name">Jael France A. Babiera</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Public Information Officer (P.I.O)</div>
+                <div class="officer-name">Kieth Eleazar B. Armia</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Student Operation Organizer (S.O.O) 1</div>
+                <div class="officer-name">Phol Jamel A. Cadinoza</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Student Operation Organizer (S.O.O) 2</div>
+                <div class="officer-name">Andrea Mae A. Romulo</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Computer Science Representative 1</div>
+                <div class="officer-name">Joice Ollyn P. San Luis</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Computer Science Representative 2</div>
+                <div class="officer-name">Mike P. Rimando</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Information Technology Representative 1</div>
+                <div class="officer-name">Ashley Michaella B. Viterbo</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Information Technology Representative 2</div>
+                <div class="officer-name">John Celeron A. Dela Cruz</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Information System Representative 1</div>
+                <div class="officer-name">Maureen A. Avellano</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Information System Representative 2</div>
+                <div class="officer-name">Jhon Adrian A. Del Rio</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Codex Director</div>
+                <div class="officer-name">Ron Enrick R. Religioso</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Graphicos Director</div>
+                <div class="officer-name">Daniel Melchizedek A. Jimenez</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Netac Director</div>
+                <div class="officer-name">Jerico Angelo N. Madrigal</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">News Code Director</div>
+                <div class="officer-name">Maribel M. Bravo</div>
+            </div>
+            <div class="officer-card">
+                <div class="officer-position">Robotix Director</div>
+                <div class="officer-name">Timothy Andres C. Principe</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% endblock %}

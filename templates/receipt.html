@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SBO Elections 2024 | Voting Receipt</title>
+
+  <style>
+    :root {
+      --primary: 15 71% 20%;
+      --secondary: 25 90% 60%;
+      --primary-foreground: 0 0% 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: #fffaf7;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+    }
+
+    /* ✅ Check Wrapper */
+    .check-wrapper {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 5rem;
+      height: 5rem;
+      border-radius: 50%;
+      background-image: linear-gradient(to bottom right, hsl(var(--primary)), hsl(var(--secondary)));
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      margin-top: 40px;
+      margin-bottom: 20px;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.7;
+        transform: scale(1.05);
+      }
+    }
+
+    .check-icon {
+      width: 3rem;
+      height: 3rem;
+      stroke: hsl(var(--primary-foreground));
+      stroke-width: 2;
+      fill: none;
+    }
+
+    /* ✅ Gradient Text */
+    .gradient-text {
+      background: linear-gradient(to bottom right, hsl(var(--primary)), hsl(var(--secondary)));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 1.875rem;
+      font-weight: 800;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    /* ✅ Receipt Container */
+    .receipt-container {
+      background-color: #fff2ec;
+      width: 90%;
+      max-width: 800px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      padding: 35px 40px;
+      text-align: left;
+      margin-bottom: 40px;
+    }
+
+    /* ✅ Header */
+    .receipt-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      text-align: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .receipt-header img {
+      width: 80px;
+      height: 80px;
+    }
+
+    .receipt-title {
+      font-size: 24px;
+      color: #6a1a00;
+      font-weight: 700;
+    }
+
+    .receipt-subtitle {
+      font-size: 16px;
+      color: #555;
+    }
+
+    /* ✅ Date Time */
+    .date-time {
+      margin-top: 10px;
+      margin-bottom: 15px;
+      font-size: 15px;
+      color: #444;
+      text-align: center;
+    }
+
+    /* ✅ Candidate Container - white background area */
+    .candidate-container {
+      background-color: #ffffff;
+      border-radius: 10px;
+      padding: 25px 30px;
+      box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.05);
+      margin-top: 20px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    /* ✅ Candidate Section */
+    .candidate-section {
+      border-left: 4px solid hsl(var(--primary));
+      padding-left: 16px;
+      margin: 15px 0;
+    }
+
+    .candidate-section h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: hsl(var(--primary));
+      margin-bottom: 6px;
+    }
+
+    .candidate {
+      display: flex;
+      align-items: center;
+      font-size: 16px;
+      color: #444;
+      margin-left: 8px;
+      gap: 6px;
+    }
+
+    .circle {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid hsl(var(--secondary));
+      display: inline-block;
+    }
+
+    /* ✅ Footer Section */
+    .receipt-footer {
+      border-top: 1px dashed #c9b3ac;
+      padding-top: 15px;
+      text-align: center;
+      color: #7a4a35;
+      font-size: 14px;
+      margin-top: 25px;
+      line-height: 1.4;
+    }
+
+    /* ✅ Bottom Buttons */
+    .bottom-buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin-top: -10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      padding: 12px 28px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    .btn-print {
+      background-color: white;
+      color: #4a1a00;
+      border: 1px solid #d8b9a2;
+    }
+
+    .btn-print:hover {
+      background-color: #f5e6dc;
+    }
+
+    .btn-home {
+      background: linear-gradient(to right, hsl(var(--primary)), hsl(var(--secondary)));
+      color: white;
+    }
+
+    .btn-home:hover {
+      opacity: 0.9;
+    }
+
+    /* ✅ Responsive */
+    @media (max-width: 768px) {
+      .gradient-text { font-size: 1.5rem; }
+      .receipt-container { padding: 25px; }
+      .btn { font-size: 14px; padding: 10px 20px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="check-wrapper">
+    <svg xmlns="http://www.w3.org/2000/svg" class="check-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"></circle>
+      <path d="m9 12 2 2 4-4"></path>
+    </svg>
+  </div>
+
+  <h1 class="gradient-text">Vote Successfully Cast!</h1>
+  <p>Thank you for participating in the SBO Elections 2026</p>
+
+  <div class="receipt-container">
+    <div class="receipt-header">
+      <img src="{{ url_for('static', filename='images/SBOlogo.jpg') }}" alt="SBO Logo">
+      <div>
+        <div class="receipt-title">Voting Receipt</div>
+        <div class="receipt-subtitle">College of Computer Studies</div>
+      </div>
+    </div>
+
+    <div class="date-time">
+      <strong>Date:</strong> <span id="receiptDate"></span> <br>
+      <strong>Time:</strong> <span id="receiptTime"></span>
+    </div>
+
+    <!-- ✅ Candidate Sections -->
+    <div class="candidate-container" id="candidatesList">
+      <!-- Candidates will be populated here by JavaScript -->
+    </div>
+
+    <!-- ✅ Footer Text -->
+    <div class="receipt-footer">
+      This is your official voting receipt. Please keep it for your records.<br>
+      Your vote has been securely recorded and will be counted in the final tally.
+    </div>
+  </div>
+
+  <!-- ✅ Bottom Buttons -->
+  <div class="bottom-buttons">
+    <button class="btn btn-home" onclick="window.location.href='{{ url_for('home') }}'">
+      🏠 Go to Home
+    </button>
+  </div>
+
+  <script>
+    // Get voting data from sessionStorage
+    const votingData = JSON.parse(sessionStorage.getItem('votingData')) || {};
+    
+    // Set date and time
+    const now = new Date();
+    document.getElementById('receiptDate').textContent = now.toLocaleDateString('en-US', { 
+      year: 'numeric', 
+      month: '2-digit', 
+      day: '2-digit' 
+    });
+    document.getElementById('receiptTime').textContent = now.toLocaleTimeString('en-US', { 
+      hour: '2-digit', 
+      minute: '2-digit',
+      second: '2-digit'
+    });
+
+    // Fetch candidates data and display voting receipt
+    fetch('{{ url_for("get_candidates") }}')
+      .then(response => response.json())
+      .then(candidates => {
+        const candidatesList = document.getElementById('candidatesList');
+        const positions = {};
+
+        // Group candidates by position
+        candidates.forEach(candidate => {
+          if (!positions[candidate.position]) {
+            positions[candidate.position] = [];
+          }
+          positions[candidate.position].push(candidate);
+        });
+
+        // Display each position and its selected candidates
+        Object.keys(positions).forEach(position => {
+          const section = document.createElement('div');
+          section.className = 'candidate-section';
+          section.innerHTML = `<h3>${position}</h3>`;
+
+          // Get selected candidates for this position
+          const selectedIds = votingData[position];
+          if (selectedIds) {
+            const ids = Array.isArray(selectedIds) ? selectedIds : [selectedIds];
+            ids.forEach(id => {
+              const candidate = candidates.find(c => c.id == id);
+              if (candidate) {
+                const candidateDiv = document.createElement('p');
+                candidateDiv.className = 'candidate';
+                candidateDiv.innerHTML = `<span class="circle"></span> ${candidate.name}`;
+                section.appendChild(candidateDiv);
+              }
+            });
+          }
+
+          candidatesList.appendChild(section);
+        });
+      })
+      .catch(error => {
+        console.error('Error loading candidates:', error);
+      });
+  </script>
+
+</body>
+</html>

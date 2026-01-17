@@ -1,0 +1,776 @@
+{% extends "base_header.html" %}
+
+{% block title %}Cast Your Vote - CCS Voting System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+{% endblock %}
+
+{% block extra_styles %}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    background-color: #fffaf7;
+    color: #4a0000;
+    font-family: 'Poppins', sans-serif;
+}
+
+main {
+    max-width: 900px;
+    margin: 60px auto 40px;
+    padding: 20px;
+    min-height: calc(100vh - 300px);
+}
+
+h2 {
+    text-align: center;
+    font-size: 1.8rem;
+    color: #8b0000;
+    margin-bottom: 10px;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+p.description {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 1rem;
+}
+
+/* POSITION CARD */
+.position-card {
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-left: 6px solid #a00000;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    width:  100%;
+    max-width:633px 
+    
+}
+
+.position-card:hover {
+    box-shadow: 0 4px 12px rgba(160, 0, 0, 0.15);
+    border-left-color: #e67e00;
+}
+
+.position-header {
+    background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+    padding: 1.2rem 1.5rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #8b0000;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.candidates {
+    padding: 1.5rem;
+    max-height: 400px;
+    overflow-y: fixed;
+}
+
+.candidate-option {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.2rem;
+    margin: 0.75rem 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    background: #f9f9f9;
+    min-height: 70px;
+    height: 70px;
+}
+
+.candidate-option:hover {
+    background: #fff4f2;
+    border-color: #e67e00;
+    box-shadow: 0 2px 8px rgba(230, 126, 0, 0.1);
+}
+
+.candidate-option input {
+    width: 22px;
+    height: 22px;
+    margin-right: 1rem;
+    cursor: pointer;
+    accent-color: #a00000;
+    flex-shrink: 0;
+}
+
+.candidate-option input:checked {
+    accent-color: #8b0000;
+}
+
+.candidate-option label {
+    cursor: pointer;
+    flex: 1;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #333;
+    margin: 0;
+}
+
+.candidate-option input:checked + label {
+    color: #8b0000;
+    font-weight: 700;
+}
+
+.candidate-option.selected {
+    background: linear-gradient(135deg, #fff9f7 0%, #fff4f2 100%);
+    border-color: #a00000;
+    box-shadow: 0 2px 8px rgba(160, 0, 0, 0.15);
+}
+
+/* NO CANDIDATES MESSAGE */
+.no-candidates {
+    text-align: center;
+    color: #999;
+    padding: 2rem 1rem;
+    font-style: italic;
+    font-size: 0.95rem;
+}
+
+/* SUBMIT BUTTON */
+.submit-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+button#submitBallot {
+    background: linear-gradient(90deg, #8b0000);
+    color: white;
+    border: none;
+    padding: 14px 50px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(160, 0, 0, 0.2);
+}
+
+button#submitBallot:hover {
+    background: linear-gradient(90deg, #a00000);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(160, 0, 0, 0.3);
+}
+
+button#submitBallot:active {
+    transform: translateY(0);
+}
+
+/* ALERT MESSAGES */
+.alert {
+    padding: 1.2rem 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    border: none;
+}
+
+.alert-info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border-left: 4px solid #17a2b8;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-left: 4px solid #dc3545;
+}
+
+.alert h4 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.1rem;
+}
+
+.alert p {
+    margin: 0;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    main {
+        margin: 80px 15px 40px;
+        padding: 15px;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .position-header {
+        padding: 1rem 1.2rem;
+        font-size: 1rem;
+    }
+
+    .candidates {
+        padding: 1rem;
+    }
+
+    .candidate-option {
+        padding: 0.9rem 1rem;
+        margin: 0.5rem 0;
+        height: 70px;
+        min-height: 70px;
+    }
+
+    button#submitBallot {
+        padding: 12px 40px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    main {
+        margin: 70px 10px 30px;
+        padding: 12px;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+        margin-bottom: 8px;
+    }
+
+    p.description {
+        font-size: 0.9rem;
+        margin-bottom: 20px;
+    }
+
+    .position-header {
+        padding: 0.9rem 1rem;
+        font-size: 0.95rem;
+    }
+
+    .candidates {
+        padding: 0.8rem;
+    }
+
+    .candidate-option {
+        padding: 0.8rem;
+        margin: 0.4rem 0;
+        min-height: auto;
+        height: 70px;
+    }
+
+    .candidate-option input {
+        width: 18px;
+        height: 18px;
+        margin-right: 0.8rem;
+    }
+
+    .candidate-option label {
+        font-size: 0.9rem;
+    }
+
+    button#submitBallot {
+        padding: 10px 30px;
+        font-size: 0.95rem;
+    }
+
+    .position-card {
+        margin-bottom: 20px;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+{% endblock %}
+
+{% block content %}
+    {% if student.has_voted %}
+    <div class="alert alert-info">
+        <h4>Thank you for voting!</h4>
+        <p>Your vote has been recorded successfully.</p>
+    </div>
+    {% else %}
+    <h2>Cast Your Vote</h2>
+    <p class="description">Select your preferred candidates for each position</p>
+
+    <!-- Candidate Sections -->
+    <div id="positionsContainer">
+      <div class="position-card" data-position="President">
+        <div class="position-header">President</div>
+        <div class="candidates"></div>
+      </div>
+
+      <div class="position-card" data-position="Vice President for Budget & Financial Management">
+        <div class="position-header">Vice President for Budget & Financial Management</div>
+        <div class="candidates"></div>
+      </div>
+
+      <div class="position-card" data-position="Vice President for Internal & External Affairs">
+        <div class="position-header">Vice President for Internal & External Affairs</div>
+        <div class="candidates"></div>
+      </div>
+
+      <!-- Additional Positions -->
+      <div class="position-card" data-position="Treasurer">
+        <div class="position-header">Treasurer</div>
+        <div class="candidates"></div>
+      </div>
+
+      <div class="position-card" data-position="Auditor">
+        <div class="position-header">Auditor</div>
+        <div class="candidates"></div>
+      </div>
+
+      <div class="position-card" data-position="Public Information Officer">
+        <div class="position-header">Public Information Officer</div>
+        <div class="candidates"></div>
+      </div>
+
+      <div class="position-card" data-position="Student Operation Organizer">
+        <div class="position-header">Student Operation Organizer <span style="color: #e67e00; font-size: 0.9rem;"> (Select 2)</span></div>
+        <div class="candidates"></div>
+      </div>
+
+      <div class="position-card" data-position="IT Representative">
+        <div class="position-header">IT Representative <span style="color: #e67e00; font-size: 0.9rem;"> (Select 2)</span></div>
+        <div class="candidates"></div>
+      </div>
+
+      <div class="position-card" data-position="CS Representative">
+        <div class="position-header">CS Representative <span style="color: #e67e00; font-size: 0.9rem;"> (Select 2)</span></div>
+        <div class="candidates"></div>
+      </div>
+
+      <div class="position-card" data-position="IS Representative">
+        <div class="position-header">IS Representative <span style="color: #e67e00; font-size: 0.9rem;"> (Select 2)</span></div>
+        <div class="candidates"></div>
+      </div>
+
+      <div class="position-card" data-position="GAD Representative">
+        <div class="position-header">GAD Representative</div>
+        <div class="candidates"></div>
+      </div>
+
+      <div class="position-card" data-position="Codex Director">
+        <div class="position-header">Codex Director</div>
+        <div class="candidates"></div>
+      </div>
+
+      <div class="position-card" data-position="Robotix Director">
+        <div class="position-header">Robotix Director</div>
+        <div class="candidates"></div>
+      </div>
+
+      <div class="position-card" data-position="Netac Director">
+        <div class="position-header">Netac Director</div>
+        <div class="candidates"></div>
+      </div>
+
+      <div class="position-card" data-position="Graphicos Director">
+        <div class="position-header">Graphicos Director</div>
+        <div class="candidates"></div>
+      </div>
+
+      <div class="position-card" data-position="News Code Director">
+        <div class="position-header">News Code Director</div>
+        <div class="candidates"></div>
+      </div>
+    </div>
+
+    <div class="submit-container">
+      <button id="submitBallot"> Submit</button>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; padding: 20px;">
+        <div style="background: white; border-radius: 10px; padding: 30px; max-width: 500px; max-height: 80vh; overflow-y: auto; box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+            <h3 style="color: #8b0000; margin-top: 0; margin-bottom: 20px; text-align: center;">Confirm Your Vote</h3>
+            <div id="reviewSummary" style="margin-bottom: 20px; background: #f9f9f9; padding: 15px; border-radius: 8px; max-height: 300px; overflow-y: auto;"></div>
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <button id="cancelBtn" style="background: #6c757d; color: white; border: none; padding: 10px 30px; border-radius: 5px; cursor: pointer; font-weight: 600;">Cancel</button>
+                <button id="confirmBtn" style="background: linear-gradient(90deg, #8b0000, #e67e00); color: white; border: none; padding: 10px 30px; border-radius: 5px; cursor: pointer; font-weight: 600;">Confirm </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Vote Notification -->
+    <div id="editVoteNotification" style="display: none; position: fixed; bottom: 20px; right: 20px; background: white; border-radius: 10px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); z-index: 999; max-width: 350px; border-left: 4px solid #ffc107;">
+        <div style="display: flex; align-items: flex-start; gap: 12px;">
+            <i class="bi bi-pencil-square" style="font-size: 1.3rem; color: #ffc107; margin-top: 2px;"></i>
+            <div style="flex: 1;">
+                <h5 style="margin: 0 0 8px 0; color: #8b0000; font-weight: 700;">Want to Edit Your Vote?</h5>
+                <p style="margin: 0 0 12px 0; color: #555; font-size: 0.9rem;">You can still edit your selections before final submission.</p>
+                <div style="display: flex; gap: 8px;">
+                    <button id="editVoteBtn" style="background: linear-gradient(90deg, #8b0000, #e67e00); color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 0.85rem;">Edit Vote</button>
+                    <button id="dismissNotificationBtn" style="background: #e9ecef; color: #666; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 0.85rem;">Dismiss</button>
+                </div>
+            </div>
+            <button onclick="document.getElementById('editVoteNotification').style.display='none';" style="background: none; border: none; font-size: 1.2rem; color: #999; cursor: pointer; padding: 0; margin: -5px;">×</button>
+        </div>
+    </div>
+  </main>
+
+  <script>
+    const multiSelectPositions = [
+        'Student Operation Organizer',
+        'IT Representative',
+        'CS Representative',
+        'IS Representative'
+    ];
+
+    function loadCandidates() {
+        // Fetch candidates from the server
+        fetch('{{ url_for("get_candidates") }}')
+            .then(response => response.json())
+            .then(data => {
+                document.querySelectorAll('.position-card').forEach(card => {
+                    const position = card.dataset.position;
+                    const candidatesContainer = card.querySelector('.candidates');
+                    const positionCandidates = data.filter(c => c.position === position);
+                    const isMultiSelect = multiSelectPositions.includes(position);
+
+                    // Store current selections before refreshing
+                    const selectedValues = {};
+                    candidatesContainer.querySelectorAll('input:checked').forEach(input => {
+                        selectedValues[input.name] = selectedValues[input.name] || [];
+                        selectedValues[input.name].push(input.value);
+                    });
+
+                    if (positionCandidates.length === 0) {
+                        candidatesContainer.innerHTML = `<p style="text-align:center; color:#888;">No candidates available.</p>`;
+                    } else {
+                        candidatesContainer.innerHTML = '';
+                        positionCandidates.forEach(candidate => {
+                            const option = document.createElement('div');
+                            option.className = 'candidate-option';
+                            const inputType = isMultiSelect ? 'checkbox' : 'radio';
+                            const inputName = isMultiSelect ? `${position}_multi` : position;
+                            
+                            // Check if this candidate was previously selected
+                            const isChecked = selectedValues[inputName] && selectedValues[inputName].includes(String(candidate.id));
+                            
+                            option.innerHTML = `
+                                <input type="${inputType}" 
+                                       id="${position}-${candidate.id}" 
+                                       name="${inputName}" 
+                                       value="${candidate.id}"
+                                       ${isChecked ? 'checked' : ''}
+                                       required>
+                                <label for="${position}-${candidate.id}">
+                                    <strong>${candidate.name}</strong>
+                                </label>
+                            `;
+                            
+                            // Add event listener for visual feedback
+                            const input = option.querySelector('input');
+                            input.addEventListener('change', function() {
+                                // Remove selected class from all options in this position
+                                card.querySelectorAll('.candidate-option').forEach(opt => {
+                                    opt.classList.remove('selected');
+                                });
+                                // Add selected class to checked options
+                                card.querySelectorAll('input:checked').forEach(checked => {
+                                    checked.closest('.candidate-option').classList.add('selected');
+                                });
+                            });
+                            
+                            // Add selected class if checked
+                            if (isChecked) {
+                                option.classList.add('selected');
+                            }
+                            
+                            candidatesContainer.appendChild(option);
+                        });
+                    }
+                });
+            })
+            .catch(error => {
+                console.error('Error loading candidates:', error);
+            });
+    }
+
+    // Load candidates initially
+    loadCandidates();
+
+    // Set up periodic refresh of candidates (only every 10 seconds to be less intrusive)
+    setInterval(loadCandidates, 10000); // Refresh every 10 seconds
+
+    // Store form data and skipped positions globally
+    let formDataToSubmit = null;
+    let votingDataToSubmit = null;
+
+    // Handle form submission
+    document.getElementById('submitBallot').addEventListener('click', function(e) {
+        e.preventDefault();
+
+        // Check selections and show notifications for incomplete positions
+        const positions = document.querySelectorAll('.position-card');
+        const skippedPositions = [];
+        const selectedVotes = {};
+        
+        positions.forEach(position => {
+            const positionName = position.dataset.position;
+            const isMultiSelect = multiSelectPositions.includes(positionName);
+            let isSelected = false;
+            
+            if (isMultiSelect) {
+                const inputName = `${positionName}_multi`;
+                const selectedCount = document.querySelectorAll(`input[name="${inputName}"]:checked`).length;
+                isSelected = selectedCount === 2;
+                
+                if (!isSelected) {
+                    position.style.border = '2px solid #ffc107';
+                    position.style.backgroundColor = '#fffbf0';
+                    
+                    let notification = position.querySelector('.skip-notification');
+                    if (!notification) {
+                        notification = document.createElement('div');
+                        notification.className = 'skip-notification';
+                        notification.style.cssText = `
+                            padding: 10px 15px;
+                            margin-top: 10px;
+                            background-color: #fff3cd;
+                            border-left: 4px solid #ffc107;
+                            color: #856404;
+                            border-radius: 4px;
+                            font-size: 0.9rem;
+                            display: flex;
+                            align-items: center;
+                            gap: 10px;
+                        `;
+                        position.querySelector('.candidates').appendChild(notification);
+                    }
+                    notification.innerHTML = `<i class="bi bi-exclamation-circle"></i> <span>You haven't selected all 2 candidates for this position. You can skip it if you wish.</span>`;
+                    
+                    skippedPositions.push(positionName);
+                } else {
+                    position.style.border = '';
+                    position.style.backgroundColor = '';
+                    const notification = position.querySelector('.skip-notification');
+                    if (notification) notification.remove();
+                    
+                    // Store selected votes
+                    const checked = document.querySelectorAll(`input[name="${inputName}"]:checked`);
+                    const names = [];
+                    checked.forEach(input => {
+                        names.push(document.querySelector(`label[for="${input.id}"]`).textContent.trim());
+                    });
+                    selectedVotes[positionName] = names;
+                }
+            } else {
+                const selected = position.querySelector('input[type="radio"]:checked');
+                isSelected = !!selected;
+                
+                if (!isSelected) {
+                    position.style.border = '2px solid #ffc107';
+                    position.style.backgroundColor = '#fffbf0';
+                    
+                    let notification = position.querySelector('.skip-notification');
+                    if (!notification) {
+                        notification = document.createElement('div');
+                        notification.className = 'skip-notification';
+                        notification.style.cssText = `
+                            padding: 10px 15px;
+                            margin-top: 10px;
+                            background-color: #fff3cd;
+                            border-left: 4px solid #ffc107;
+                            color: #856404;
+                            border-radius: 4px;
+                            font-size: 0.9rem;
+                            display: flex;
+                            align-items: center;
+                            gap: 10px;
+                        `;
+                        position.querySelector('.candidates').appendChild(notification);
+                    }
+                    notification.innerHTML = `<i class="bi bi-exclamation-circle"></i> <span>You haven't selected a candidate for this position. You can skip it if you wish.</span>`;
+                    
+                    skippedPositions.push(positionName);
+                } else {
+                    position.style.border = '';
+                    position.style.backgroundColor = '';
+                    const notification = position.querySelector('.skip-notification');
+                    if (notification) notification.remove();
+                    
+                    // Store selected vote
+                    const label = position.querySelector(`label[for="${selected.id}"]`);
+                    selectedVotes[positionName] = [label.textContent.trim()];
+                }
+            }
+        });
+
+        // Prepare form data
+        const formData = new FormData();
+        const votingData = {};
+        
+        document.querySelectorAll('input[type="radio"]:checked').forEach(input => {
+            formData.append(input.name, input.value);
+            votingData[input.name] = input.value;
+        });
+        
+        multiSelectPositions.forEach(position => {
+            const inputName = `${position}_multi`;
+            const checked = document.querySelectorAll(`input[name="${inputName}"]:checked`);
+            const selectedIds = [];
+            checked.forEach(input => {
+                formData.append(position, input.value);
+                selectedIds.push(input.value);
+            });
+            if (selectedIds.length > 0) {
+                votingData[position] = selectedIds;
+            }
+        });
+
+        // Store for later submission
+        formDataToSubmit = formData;
+        votingDataToSubmit = votingData;
+
+        // Show confirmation modal with review summary
+        showConfirmationModal(selectedVotes, skippedPositions);
+    });
+
+    function showConfirmationModal(selectedVotes, skippedPositions) {
+        const modal = document.getElementById('confirmationModal');
+        const reviewSummary = document.getElementById('reviewSummary');
+        
+        let summaryHTML = '<h4 style="color: #8b0000; margin-top: 0; margin-bottom: 10px;">Your Selected Candidates:</h4>';
+        
+        // Add selected votes
+        Object.entries(selectedVotes).forEach(([position, candidates]) => {
+            summaryHTML += `<div style="margin-bottom: 10px;"><strong style="color: #a00000;">${position}:</strong><br>`;
+            candidates.forEach(candidate => {
+                summaryHTML += `<span style="display: inline-block; background: #f0f0f0; padding: 4px 8px; border-radius: 4px; margin: 2px; font-size: 0.9rem;">✓ ${candidate}</span>`;
+            });
+            summaryHTML += '</div>';
+        });
+
+        // Add skipped positions
+        if (skippedPositions.length > 0) {
+            summaryHTML += `<hr style="margin: 10px 0; border: none; border-top: 1px solid #ddd;"><h4 style="color: #ff9800; margin: 10px 0;">Positions Skipped:</h4>`;
+            skippedPositions.forEach(position => {
+                summaryHTML += `<span style="display: inline-block; background: #fff3cd; padding: 4px 8px; border-radius: 4px; margin: 2px; font-size: 0.9rem;">⊘ ${position}</span>`;
+            });
+        }
+
+        reviewSummary.innerHTML = summaryHTML;
+        modal.style.display = 'flex';
+    }
+
+    // Cancel button - close modal and go back to edit
+    document.getElementById('cancelBtn').addEventListener('click', function() {
+        document.getElementById('confirmationModal').style.display = 'none';
+        formDataToSubmit = null;
+        votingDataToSubmit = null;
+    });
+
+    // Confirm button - submit the vote
+    document.getElementById('confirmBtn').addEventListener('click', function() {
+        document.getElementById('confirmationModal').style.display = 'none';
+        
+        // Disable button to prevent double submission
+        const submitBtn = document.getElementById('submitBallot');
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.5';
+        submitBtn.textContent = 'Submitting...';
+
+        sessionStorage.setItem('votingData', JSON.stringify(votingDataToSubmit));
+
+        fetch('{{ url_for("submit_vote") }}', {
+            method: 'POST',
+            body: formDataToSubmit
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Show edit vote notification instead of immediate redirect
+                showEditVoteNotification();
+            } else {
+                alert(data.message || 'Error submitting vote. Please try again.');
+                submitBtn.disabled = false;
+                submitBtn.style.opacity = '1';
+                submitBtn.textContent = 'Submit';
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error submitting vote. Please try again.');
+            submitBtn.disabled = false;
+            submitBtn.style.opacity = '1';
+            submitBtn.textContent = 'Submit';
+        });
+    });
+
+    // Show edit vote notification
+    function showEditVoteNotification() {
+        const notification = document.getElementById('editVoteNotification');
+        notification.style.display = 'block';
+
+        // Auto-dismiss after 10 seconds
+        setTimeout(function() {
+            if (notification.style.display !== 'none') {
+                goToReceipt();
+            }
+        }, 10000);
+    }
+
+    // Edit vote button handler
+    document.getElementById('editVoteBtn').addEventListener('click', function() {
+        const notification = document.getElementById('editVoteNotification');
+        notification.style.display = 'none';
+        
+        // Re-enable submit button and scroll back to voting area
+        const submitBtn = document.getElementById('submitBallot');
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '1';
+        submitBtn.textContent = 'Submit';
+        
+        // Scroll to top to see the voting options
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        
+        alert('You can now edit your selections. Click Submit when ready.');
+    });
+
+    // Dismiss notification
+    document.getElementById('dismissNotificationBtn').addEventListener('click', function() {
+        goToReceipt();
+    });
+
+    // Function to go to receipt
+    function goToReceipt() {
+        window.location.href = '{{ url_for("receipt") }}';
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('confirmationModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            this.style.display = 'none';
+            formDataToSubmit = null;
+            votingDataToSubmit = null;
+        }
+    });
+  </script>
+
+    {% endif %}
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% endblock %}

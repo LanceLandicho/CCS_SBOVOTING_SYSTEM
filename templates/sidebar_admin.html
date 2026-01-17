@@ -1,0 +1,47 @@
+<!-- Sidebar Toggle Button -->
+<button class="sidebar-toggle" onclick="toggleSidebar()">
+    <i class="bi bi-list"></i>
+</button>
+
+<!-- Sidebar Overlay (for mobile) -->
+<div class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="logo-section">
+        <img src="{{ url_for('static', filename='images/SBOlogo.jpg') }}" alt="SBO Logo">
+        <div class="status-section">
+            <div class="status-badge">
+                <i class="bi bi-circle-fill"></i> Online
+            </div>
+        </div>
+    </div>
+
+    <div class="voting-controls">
+        <button class="control-btn start-btn" onclick="startVoting()">
+            <i class="bi bi-play-circle"></i> Start Voting
+        </button>
+        <button class="control-btn stop-btn" onclick="stopVoting()">
+            <i class="bi bi-stop-circle"></i> Stop Voting
+        </button>
+    </div>
+
+    <div class="nav-links">
+        <a href="{{ url_for('admin_dashboard') }}" class="nav-link">
+            <i class="bi bi-house-door"></i> Dashboard
+        </a>
+        <a href="{{ url_for('manage_candidates') }}" class="nav-link">
+            <i class="bi bi-people"></i> Manage Candidates
+        </a>
+        <a href="{{ url_for('manage_students') }}" class="nav-link">
+            <i class="bi bi-person-lines-fill"></i> Manage Students
+        </a>
+        <a href="{{ url_for('view_results') }}" class="nav-link">
+            <i class="bi bi-graph-up"></i> View Results
+        </a>
+       
+        <a href="{{ url_for('logout') }}" class="nav-link logout-btn">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+    </div>
+</div>

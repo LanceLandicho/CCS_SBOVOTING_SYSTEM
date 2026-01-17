@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperAdmin Dashboard - CCS Voting System</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: white;
+    color: #333;
+    font-family: 'Poppins', sans-serif;
+}
+
+main {
+    padding: 100px 20px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.superadmin-header {
+    background: linear-gradient(to right, #a00000, #e68100);
+    color: white;
+    padding: 2rem;
+    border-radius: 10px;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.superadmin-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.superadmin-header p {
+    font-size: 1rem;
+    opacity: 0.9;
+ 
+}
+
+.nav-tabs {
+    border-bottom: 2px solid #e0e0e0;
+    margin-bottom: 2rem;
+    gap: 1rem;
+}
+
+.nav-link {
+    color: black;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 1rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background: none;
+}
+
+.nav-link:hover {
+    color: #a00000;
+    border-bottom-color: #a00000;
+}
+
+.nav-link.active {
+    color: #a00000;
+    border-bottom-color: #a00000;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid #a00000;
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.stat-icon {
+    font-size: 2rem;
+    color: #a00000;
+    margin-bottom: 0.5rem;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.section-container {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: none;
+}
+
+.section-container.active {
+    display: block;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.table-responsive {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+table {
+    margin-bottom: 0;
+}
+
+table thead {
+    background: linear-gradient(to right, #a00000, #e68100);
+    color: white;
+}
+
+table th {
+    padding: 1rem;
+    font-weight: 600;
+    border: none;
+}
+
+table td {
+    padding: 1rem;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+table tbody tr:hover {
+    background: #f9f9f9;
+}
+
+.btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary {
+    background: linear-gradient(to right, #a00000, #e68100);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(160, 0, 0, 0.3);
+    color: white;
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #c82333;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+    color: white;
+}
+
+.btn-success {
+    background: #28a745;
+    color: white;
+}
+
+.btn-success:hover {
+    background: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+    color: white;
+}
+
+.btn-warning {
+    background: #ffc107;
+    color: black;
+}
+
+.btn-warning:hover {
+    background: #e0a800;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+}
+
+.btn-sm {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 5px;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #a00000;
+    box-shadow: 0 0 0 3px rgba(160, 0, 0, 0.1);
+}
+
+.modal-backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+    background: linear-gradient(to right, #a00000, #e68100);
+    color: white;
+    border: none;
+}
+
+.modal-header .btn-close {
+    filter: brightness(0) invert(1);
+}
+
+.alert {
+    border: none;
+    border-radius: 10px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+}
+
+.alert-danger {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.alert-warning {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.alert-info {
+    background: #d1ecf1;
+    color: #0c5460;
+}
+
+@media (max-width: 768px) {
+    main {
+        padding: 70px 15px 30px;
+    }
+
+    .superadmin-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .nav-tabs {
+        gap: 0.5rem;
+    }
+
+    .nav-link {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        font-size: 0.9rem;
+    }
+
+    table th,
+    table td {
+        padding: 0.75rem;
+    }
+
+    .btn {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    main {
+        padding: 60px 10px 20px;
+    }
+
+    .superadmin-header {
+        padding: 1.5rem;
+    }
+
+    .superadmin-header h1 {
+        font-size: 1.2rem;
+    }
+
+    .section-container {
+        padding: 1.5rem;
+    }
+
+    .nav-link {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* Logo Styling */
+.landing-header {
+    background: linear-gradient(to right, #a00000, #e68100);
+    padding: 0.75rem 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo-section img {
+    width: 70px;
+    height: 60px;
+    border-radius: 5px;
+    flex-shrink: 0;
+}
+
+.logo-text {
+    color: white;
+    line-height: 1.2;
+}
+
+.logo-text h1 {
+    font-size: 0.95rem;
+    margin: 0;
+    font-weight: 600;
+}
+
+.logo-text p {
+    font-size: 0.7rem;
+    margin: 0;
+    opacity: 0.9;
+}
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="landing-header">
+        <div class="container-fluid">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div class="logo-section">
+                    <img src="{{ url_for('static', filename='images/SBOlogo.jpg') }}" alt="CCS Logo">
+                    <div class="logo-text">
+                        <h1>CCS Voting System</h1>
+                        <p>College of Computer Studies</p>
+                    </div>
+                </div>
+                <nav style="flex: 1; display: flex; justify-content: flex-end;">
+                    <div class="nav-menu">
+                        <a href="{{ url_for('logout') }}" class="nav-link"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+    <div class="superadmin-header">
+        <h1><i class=""></i> SuperAdmin Dashboard</h1>
+        <p></p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+            <div class="stat-number" id="totalAdmins">0</div>
+            <div class="stat-label">Total Admins</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-person-check"></i></div>
+            <div class="stat-number" id="totalStudents">0</div>
+            <div class="stat-label">Total Students</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-ballot-check"></i></div>
+            <div class="stat-number" id="totalVotes">0</div>
+            <div class="stat-label">Total Votes</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-person-badge"></i></div>
+            <div class="stat-number" id="totalCandidates">0</div>
+            <div class="stat-label">Total Candidates</div>
+        </div>
+    </div>
+
+    <div class="nav-tabs">
+        <button class="nav-link active" onclick="showSection('overview')">
+            <i class="bi bi-house-fill"></i> Overview
+        </button>
+        <button class="nav-link" onclick="showSection('admins')">
+            <i class="bi bi-people-fill"></i> Manage Admins
+        </button>
+        <button class="nav-link" onclick="showSection('students')">
+            <i class="bi bi-person-check"></i> Manage Students
+        </button>
+        <button class="nav-link" onclick="showSection('candidates')">
+            <i class="bi bi-person-badge"></i> Manage Candidates
+        </button>
+        <button class="nav-link" onclick="showSection('system')">
+            <i class="bi bi-gear-fill"></i> System Settings
+        </button>
+        <button class="nav-link" onclick="showSection('logs')">
+            <i class="bi bi-file-text"></i> Activity Logs
+        </button>
+    </div>
+
+    <div id="overview" class="section-container active">
+        <div class="section-title"><i class="bi bi-house-fill"></i> System Overview</div>
+        <div class="alert alert-info"><strong>Welcome SuperAdmin!</strong> You have full access to manage all aspects of the CCS Voting System.</div>
+        <p>Use the navigation tabs above to manage admins, students, candidates, and system settings. All actions are logged for security and audit purposes.</p>
+    </div>
+
+    <div id="admins" class="section-container">
+        <div class="section-title"><i class="bi bi-people-fill"></i> Manage Admins</div>
+        <button class="btn btn-primary" onclick="openAdminModal()"><i class="bi bi-plus-circle"></i> Add New Admin</button>
+        <div class="table-responsive" style="margin-top: 1.5rem;">
+            <table>
+                <thead>
+                    <tr><th>ID</th><th>Username</th><th>Created</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="adminsTable"><tr><td colspan="5" style="text-align: center;">Loading...</td></tr></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="students" class="section-container">
+        <div class="section-title"><i class="bi bi-person-check"></i> Manage Students</div>
+        <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+            <input type="text" id="studentSearch" placeholder="Search student..." style="flex: 1; padding: 0.75rem; border: 2px solid #e0e0e0; border-radius: 5px;">
+            <button class="btn btn-primary" onclick="searchStudents()"><i class="bi bi-search"></i> Search</button>
+        </div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr><th>ID</th><th>Name</th><th>Email</th><th>Program</th><th>Voted</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="studentsTable"><tr><td colspan="6" style="text-align: center;">Loading...</td></tr></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="candidates" class="section-container">
+        <div class="section-title"><i class="bi bi-person-badge"></i> Manage Candidates</div>
+        <button class="btn btn-primary" onclick="openCandidateModal()"><i class="bi bi-plus-circle"></i> Add New Candidate</button>
+        <div class="table-responsive" style="margin-top: 1.5rem;">
+            <table>
+                <thead>
+                    <tr><th>ID</th><th>Name</th><th>Position</th><th>Votes</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="candidatesTable"><tr><td colspan="6" style="text-align: center;">Loading...</td></tr></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="system" class="section-container">
+        <div class="section-title"><i class="bi bi-gear-fill"></i> System Settings</div>
+        <div style="background: #f9f9f9; padding: 1.5rem; border-radius: 10px; margin-bottom: 1.5rem;">
+            <h5>Election Control</h5>
+            <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                <button class="btn btn-success" onclick="toggleVotingStatus(true)"><i class="bi bi-play-fill"></i> Start Voting</button>
+                <button class="btn btn-danger" onclick="toggleVotingStatus(false)"><i class="bi bi-pause-fill"></i> Stop Voting</button>
+            </div>
+            <p style="margin-top: 1rem;"><strong>Status: <span id="statusText">Loading...</span></strong></p>
+        </div>
+    </div>
+
+    <div id="logs" class="section-container">
+        <div class="section-title"><i class="bi bi-file-text"></i> Activity Logs</div>
+        <div style="background: white; padding: 1rem; border-radius: 5px; max-height: 400px; overflow-y: auto; border: 1px solid #e0e0e0;">
+            <div id="logsContainer" style="font-family: monospace; font-size: 0.9rem;"><p style="color: #999;">No logs available yet.</p></div>
+        </div>
+        <button class="btn btn-primary" style="margin-top: 1rem;" onclick="clearLogs()"><i class="bi bi-trash"></i> Clear Logs</button>
+    </div>
+</main>
+
+<!-- Admin Modal -->
+<div class="modal fade" id="adminModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add New Admin</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="adminUsername" placeholder="Enter admin username">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="adminPassword" placeholder="Enter admin password">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="createAdmin()"><i class="bi bi-plus-circle"></i> Create</button>
+                <button type="button" class="btn" style="background: #e0e0e0;" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Candidate Modal -->
+<div class="modal fade" id="candidateModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add New Candidate</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="candidateName" placeholder="Enter candidate name">
+                </div>
+                <div class="form-group">
+                    <label>Position</label>
+                    <select id="candidatePosition">
+                        <option value="">-- Select Position --</option>
+                        <option value="President">President</option>
+                        <option value="Vice President for Budget & Financial Management">VP Budget & Finance</option>
+                        <option value="Vice President for Internal & External Affairs">VP Internal & External</option>
+                        <option value="Treasurer">Treasurer</option>
+                        <option value="Auditor">Auditor</option>
+                        <option value="Public Information Officer">PIO</option>
+                        <option value="Student Operation Organizer">Student Operation Organizer</option>
+                        <option value="IT Representative">IT Representative</option>
+                        <option value="CS Representative">CS Representative</option>
+                        <option value="IS Representative">IS Representative</option>
+                        <option value="GAD Representative">GAD Representative</option>
+                        <option value="Codex Director">Codex Director</option>
+                        <option value="Robotix Director">Robotix Director</option>
+                        <option value="Netac Director">Netac Director</option>
+                        <option value="Graphicos Director">Graphicos Director</option>
+                        <option value="News Code Director">News Code Director</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="createCandidate()"><i class="bi bi-plus-circle"></i> Add</button>
+                <button type="button" class="btn" style="background: #e0e0e0;" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function showSection(sectionId) {
+    document.querySelectorAll('.section-container').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+    document.getElementById(sectionId).classList.add('active');
+    event.target.closest('.nav-link').classList.add('active');
+    loadSectionData(sectionId);
+}
+
+function loadSectionData(sectionId) {
+    if (sectionId === 'admins') loadAdmins();
+    if (sectionId === 'students') loadStudents();
+    if (sectionId === 'candidates') loadCandidates();
+    if (sectionId === 'logs') loadLogs();
+}
+
+function loadAdmins() {
+    fetch('/api/superadmin/admins')
+        .then(res => res.json())
+        .then(data => {
+            const html = data.admins.map(admin => `<tr><td>${admin.id}</td><td>${admin.username}</td><td>${new Date(admin.created_at || Date.now()).toLocaleDateString()}</td><td><span class="badge bg-success">Active</span></td><td><button class="btn btn-sm btn-danger" onclick="deleteAdmin(${admin.id})"><i class="bi bi-trash"></i></button></td></tr>`).join('');
+            document.getElementById('adminsTable').innerHTML = html || '<tr><td colspan="5">No admins found</td></tr>';
+        }).catch(err => console.error(err));
+}
+
+function loadStudents() {
+    fetch('/api/superadmin/students')
+        .then(res => res.json())
+        .then(data => {
+            const html = data.students.map(student => `<tr><td>${student.student_id}</td><td>${student.full_name}</td><td>${student.email}</td><td>${student.program}</td><td><span class="badge ${student.has_voted ? 'bg-success' : 'bg-warning'}">${student.has_voted ? 'Yes' : 'No'}</span></td><td><button class="btn btn-sm btn-danger" onclick="deleteStudent(${student.id})"><i class="bi bi-trash"></i></button></td></tr>`).join('');
+            document.getElementById('studentsTable').innerHTML = html || '<tr><td colspan="6">No students found</td></tr>';
+        }).catch(err => console.error(err));
+}
+
+function loadCandidates() {
+    fetch('/api/superadmin/candidates')
+        .then(res => res.json())
+        .then(data => {
+            const html = data.candidates.map(candidate => `<tr><td>${candidate.id}</td><td>${candidate.name}</td><td>${candidate.position}</td><td><span class="badge bg-info">${candidate.votes_count || 0}</span></td><td><span class="badge bg-success">Active</span></td><td><button class="btn btn-sm btn-danger" onclick="deleteCandidate(${candidate.id})"><i class="bi bi-trash"></i></button></td></tr>`).join('');
+            document.getElementById('candidatesTable').innerHTML = html || '<tr><td colspan="6">No candidates found</td></tr>';
+        }).catch(err => console.error(err));
+}
+
+function searchStudents() {
+    const query = document.getElementById('studentSearch').value;
+    fetch(`/api/superadmin/students/search?q=${query}`)
+        .then(res => res.json())
+        .then(data => {
+            const html = data.students.map(student => `<tr><td>${student.student_id}</td><td>${student.full_name}</td><td>${student.email}</td><td>${student.program}</td><td><span class="badge ${student.has_voted ? 'bg-success' : 'bg-warning'}">${student.has_voted ? 'Yes' : 'No'}</span></td><td><button class="btn btn-sm btn-danger" onclick="deleteStudent(${student.id})"><i class="bi bi-trash"></i></button></td></tr>`).join('');
+            document.getElementById('studentsTable').innerHTML = html || '<tr><td colspan="6">No students found</td></tr>';
+        }).catch(err => console.error(err));
+}
+
+function openAdminModal() {
+    new bootstrap.Modal(document.getElementById('adminModal')).show();
+}
+
+function createAdmin() {
+    const username = document.getElementById('adminUsername').value;
+    const password = document.getElementById('adminPassword').value;
+    if (!username || !password) { alert('Please fill in all fields'); return; }
+    fetch('/api/superadmin/admins/create', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+    }).then(res => res.json()).then(data => {
+        alert(data.message);
+        bootstrap.Modal.getInstance(document.getElementById('adminModal')).hide();
+        document.getElementById('adminUsername').value = '';
+        document.getElementById('adminPassword').value = '';
+        loadAdmins();
+    }).catch(err => alert('Error: ' + err));
+}
+
+function deleteAdmin(adminId) {
+    if (!confirm('Delete this admin?')) return;
+    fetch(`/api/superadmin/admins/${adminId}`, { method: 'DELETE' })
+        .then(res => res.json()).then(data => { alert(data.message); loadAdmins(); })
+        .catch(err => alert('Error: ' + err));
+}
+
+function openCandidateModal() {
+    new bootstrap.Modal(document.getElementById('candidateModal')).show();
+}
+
+function createCandidate() {
+    const name = document.getElementById('candidateName').value;
+    const position = document.getElementById('candidatePosition').value;
+    if (!name || !position) { alert('Please fill in all fields'); return; }
+    fetch('/api/superadmin/candidates/create', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, position })
+    }).then(res => res.json()).then(data => {
+        alert(data.message);
+        bootstrap.Modal.getInstance(document.getElementById('candidateModal')).hide();
+        document.getElementById('candidateName').value = '';
+        document.getElementById('candidatePosition').value = '';
+        loadCandidates();
+    }).catch(err => alert('Error: ' + err));
+}
+
+function deleteCandidate(candidateId) {
+    if (!confirm('Delete this candidate?')) return;
+    fetch(`/api/superadmin/candidates/${candidateId}`, { method: 'DELETE' })
+        .then(res => res.json()).then(data => { alert(data.message); loadCandidates(); })
+        .catch(err => alert('Error: ' + err));
+}
+
+function deleteStudent(studentId) {
+    if (!confirm('Delete this student?')) return;
+    fetch(`/api/superadmin/students/${studentId}`, { method: 'DELETE' })
+        .then(res => res.json()).then(data => { alert(data.message); loadStudents(); })
+        .catch(err => alert('Error: ' + err));
+}
+
+function toggleVotingStatus(status) {
+    fetch('/api/superadmin/voting-status', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status })
+    }).then(res => res.json()).then(data => {
+        alert(data.message);
+        updateVotingStatus();
+    }).catch(err => alert('Error: ' + err));
+}
+
+function updateVotingStatus() {
+    fetch('/api/superadmin/voting-status')
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById('statusText').textContent = data.is_active ? 'ACTIVE' : 'INACTIVE';
+        }).catch(err => console.error(err));
+}
+
+function loadLogs() {
+    fetch('/api/superadmin/logs')
+        .then(res => res.json())
+        .then(data => {
+            const logs = data.logs || [];
+            const html = logs.length > 0 
+                ? logs.map(log => `<p>[${new Date(log.timestamp).toLocaleString()}] ${log.action}</p>`).join('')
+                : '<p style="color: #999;">No logs available yet.</p>';
+            document.getElementById('logsContainer').innerHTML = html;
+        }).catch(err => console.error(err));
+}
+
+function clearLogs() {
+    if (!confirm('Clear all logs?')) return;
+    fetch('/api/superadmin/clear-logs', { method: 'POST' })
+        .then(res => res.json()).then(data => { alert(data.message); loadLogs(); })
+        .catch(err => alert('Error: ' + err));
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    updateVotingStatus();
+    fetch('/api/superadmin/stats')
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById('totalAdmins').textContent = data.total_admins || 0;
+            document.getElementById('totalStudents').textContent = data.total_students || 0;
+            document.getElementById('totalVotes').textContent = data.total_votes || 0;
+            document.getElementById('totalCandidates').textContent = data.total_candidates || 0;
+        }).catch(err => console.error(err));
+});
+</script>
+
+</body>
+</html>

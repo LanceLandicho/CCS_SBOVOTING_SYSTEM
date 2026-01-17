@@ -1,0 +1,873 @@
+{% extends "base_header.html" %}
+
+{% block title %}Student Login - CCS Voting System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+{% endblock %}
+
+{% block extra_styles %}
+.login-container {
+    background: #f5f5f5;
+    padding-top: 80px;
+    padding-bottom: 80px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.row {
+    width: 100%;
+    max-width: 550px;
+    display: flex;
+    justify-content: center;
+}
+
+.col-md-6 {
+    width: 100%;
+    max-width: 550px;
+    padding: 0 20px;
+}
+
+.card {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    background: white;
+    width: 100%;
+    max-width: 550px;
+}
+
+.card-body {
+    padding: 1.75rem;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+    display: block;
+    font-size: 0.9rem;
+}
+
+.form-control,
+.form-select {
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #a00000;
+    box-shadow: 0 0 0 0.2rem rgba(160, 0, 0, 0.25);
+    outline: none;
+    
+}
+
+.input-group {
+    display: flex;
+    gap: 0.5rem;
+    align-items: stretch;
+}
+
+.input-group .form-control {
+    flex: 1;
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+    white-space: nowrap;
+    font-size: 0.85rem;
+}
+
+.btn-secondary:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #a00000, #e67e00);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.65rem 1.2rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    width: 100%;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(90deg, #8b0000, #cc6600);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(160, 0, 0, 0.3);
+    color: white;
+}
+
+.d-grid {
+    display: grid;
+    width: 100%;
+}
+
+.mb-3 {
+    margin-bottom: 1rem;
+}
+
+.verification-code-section {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid #a00000;
+}
+
+.toggle-section {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 1rem;
+}
+
+.toggle-btn {
+    background: none;
+    border: none;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    color: #999;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+    position: relative;
+    bottom: -2px;
+}
+
+.toggle-btn.active {
+    color: #a00000;
+    border-bottom-color: #a00000;
+}
+
+.toggle-btn:hover {
+    color: #e67e00;
+}
+
+/* Form row styling for horizontal layout */
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.form-row .mb-3 {
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    
+}
+
+.form-row .form-label {
+    height: auto;
+    flex-shrink: 0;
+}
+
+.form-row .form-control {
+    flex: 1;
+    min-height: 3rem;
+    width: 100%;
+    height: 3rem;
+}
+
+.form-group-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.form-group-row .mb-3 {
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    
+}
+
+.form-group-row .form-label {
+    height: auto;
+    flex-shrink: 0;
+    width: 100%;
+}
+
+.form-group-row .form-control,
+.form-group-row .form-select {
+    flex: 1;
+    min-height: 2.5rem;
+    width: 100%;
+}
+
+.forgot-password-link {
+    text-align: center;
+    margin-top: 0.8rem;
+    font-size: 0.8rem;
+}
+
+.forgot-password-link a {
+    color: #667eea;
+    text-decoration: none;
+}
+
+.forgot-password-link a:hover {
+    text-decoration: underline;
+}
+
+/* Override main styles from base_header */
+main {
+    background: #f5f5f5;
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+/* Tablet Devices (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .card {
+        max-width: 480px;
+    }
+
+    .col-md-6 {
+        max-width: 480px;
+        padding: 0 15px;
+    }
+
+    .card-body {
+        padding: 1.5rem;
+    }
+
+    .toggle-btn {
+        padding: 0.45rem 0.9rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* Mobile Devices (≤768px) */
+@media (max-width: 768px) {
+    .row {
+        max-width: 100%;
+        padding: 0;
+    }
+
+    .col-md-6 {
+        padding: 0 12px;
+        max-width: 100%;
+    }
+
+    .card {
+        max-width: 100%;
+        border-radius: 12px;
+    }
+
+    .card-body {
+        padding: 1.25rem;
+    }
+
+    .form-label {
+        font-size: 0.85rem;
+        margin-bottom: 0.4rem;
+    }
+
+    .form-control,
+    .form-select {
+        font-size: 0.9rem;
+        padding: 0.55rem 0.75rem;
+        border-radius: 6px;
+    }
+
+    .input-group {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .input-group .form-control,
+    .btn-secondary {
+        width: 100%;
+    }
+
+    .btn-secondary {
+        padding: 0.55rem 0.9rem;
+        font-size: 0.8rem;
+    }
+
+    .btn-primary {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+    }
+
+    .toggle-section {
+        gap: 0.75rem;
+        margin-bottom: 1.2rem;
+        padding-bottom: 0.9rem;
+    }
+
+    .toggle-btn {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+    }
+
+    .verification-code-section {
+        padding: 0.9rem;
+    }
+
+    .mb-3 {
+        margin-bottom: 0.9rem;
+    }
+
+    .forgot-password-link {
+        margin-top: 0.6rem;
+        font-size: 0.75rem;
+    }
+
+    .form-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+    }
+
+    .form-group-row {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+
+    i {
+        font-size: 0.85rem;
+    }
+
+    main {
+        padding-top: 120px;
+        padding-bottom: 120px;
+    }
+}
+
+/* Small Phones (≤480px) */
+@media (max-width: 480px) {
+    .col-md-6 {
+        padding: 0 8px;
+    }
+
+    .card {
+        border-radius: 10px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-body {
+        padding: 1rem;
+    }
+
+    .form-label {
+        font-size: 0.8rem;
+        margin-bottom: 0.3rem;
+        font-weight: 600;
+    }
+
+    .form-control,
+    .form-select {
+        font-size: 0.9rem;
+        padding: 0.5rem 0.65rem;
+        border-radius: 5px;
+        min-height: 2.4rem;
+    }
+
+    .btn-secondary {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.75rem;
+    }
+
+    .btn-primary {
+        font-size: 0.85rem;
+        padding: 0.55rem 0.9rem;
+    }
+
+    .toggle-section {
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.8rem;
+    }
+
+    .toggle-btn {
+        padding: 0.35rem 0.7rem;
+        font-size: 0.75rem;
+    }
+
+    .toggle-btn i {
+        display: none;
+    }
+
+    .verification-code-section {
+        padding: 0.8rem;
+    }
+
+    .mb-3 {
+        margin-bottom: 0.8rem;
+    }
+
+    .forgot-password-link {
+        margin-top: 0.5rem;
+        font-size: 0.7rem;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0.4rem;
+    }
+
+    .form-row .mb-3,
+    .form-group-row .mb-3 {
+        min-height: auto;
+    }
+
+    .form-group-row {
+        grid-template-columns: 1fr;
+        gap: 0.4rem;
+    }
+
+    i {
+        font-size: 0.75rem;
+    }
+
+    .password-toggle i {
+        font-size: 0.9rem;
+    }
+
+    main {
+        padding-top: 140px;
+        padding-bottom: 140px;
+    }
+}
+
+/* Extra Small Phones (≤375px) */
+@media (max-width: 375px) {
+    .card-body {
+        padding: 0.9rem;
+    }
+
+    .form-control,
+    .form-select {
+        font-size: 0.88rem;
+        padding: 0.45rem 0.6rem;
+    }
+
+    .form-label {
+        font-size: 0.75rem;
+    }
+
+    .toggle-btn {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.7rem;
+    }
+
+    .btn-primary {
+        font-size: 0.8rem;
+        padding: 0.5rem 0.8rem;
+    }
+}
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <!-- Toggle Section -->
+                <div class="toggle-section">
+                    <button type="button" class="toggle-btn active" onclick="showRegistration()">
+                        <i class="bi bi-person-plus"></i> Register
+                    </button>
+                    <button type="button" class="toggle-btn" onclick="showLogin()">
+                        <i class="bi bi-box-arrow-in-right"></i> Login
+                    </button>
+                </div>
+
+                <form method="POST" action="{{ url_for('login') }}" id="loginForm" onsubmit="handleFormSubmit(event)" novalidate>
+                    <!-- Registration Section -->
+                    <div id="registrationSection" style="{% if show_login_form %}display: none;{% endif %}">
+                        
+                        <!-- First Name, Middle Name, Last Name (Horizontal) -->
+                        <div class="form-row">
+                            <div class="mb-3">
+                                <label for="first_name" class="form-label">First Name</label>
+                                <input type="text" class="form-control" id="first_name" name="first_name" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="middle_name" class="form-label">Middle Name</label>
+                                <input type="text" class="form-control" id="middle_name" name="middle_name">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="last_name" class="form-label">Last Name</label>
+                                <input type="text" class="form-control" id="last_name" name="last_name" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="student_id" class="form-label">Student ID</label>
+                            <input type="text" class="form-control" id="student_id" name="student_id" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Institutional Email</label>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="Enter your institutional email" required>
+                        </div>
+
+                        <!-- Program and Year Level (Horizontal) -->
+                        <div class="form-group-row">
+                            <div class="mb-3">
+                                <label for="program" class="form-label">Program</label>
+                                <select class="form-select" id="program" name="program" required>
+                                    <option value="">Select Program</option>
+                                    <option value="BSIT">BSIT</option>
+                                    <option value="BSIS">BSIS</option>
+                                    <option value="BSCS">BSCS</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="year_level" class="form-label">Year Level</label>
+                                <select class="form-select" id="year_level" name="year_level" required>
+                                    <option value="">Select Year Level</option>
+                                    <option value="1st year">1st Year</option>
+                                    <option value="2nd year">2nd Year</option>
+                                    <option value="3rd year">3rd Year</option>
+                                    <option value="4th year">4th Year</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="section" class="form-label">Section</label>
+                            <select class="form-select" id="section" name="section" required>
+                                <option value="">Select Section</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="major" class="form-label">Major</label>
+                            <select class="form-select" id="major" name="major" required>
+                                <option value="">Select Major</option>
+                                <option value="AMG">AMG</option>
+                                <option value="NETAD">NETAD</option>
+                                <option value="WMAD">WMAD</option>
+                                <option value="SMP">SMP</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3" style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" class="form-check-input" id="agree_terms" name="agree_terms" required>
+                            <label for="agree_terms" class="form-label" style="margin-bottom: 0; font-weight: 500; font-size: 0.85rem;">
+                                I agree to the Terms and Conditions
+                            </label>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="button" class="btn btn-primary" onclick="sendVerificationCode()">Register</button>
+                        </div>
+                    </div>
+
+                    <!-- Login Section (Hidden by default) -->
+                    <div id="loginSection" style="{% if show_login_form %}display: block;{% else %}display: none;{% endif %}">                        
+                        <div class="mb-3">
+                            <label for="login_username" class="form-label">
+                                <i class="bi bi-person"></i> Username
+                            </label>
+                            <div style="position: relative;">
+                                <i class="bi bi-person-fill" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #a00000;"></i>
+                                <input type="text" 
+                                       class="form-control" 
+                                       id="login_username" 
+                                       name="login_username" 
+                                       placeholder="Enter username"
+                                       style="padding-left: 2.8rem;">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="login_password" class="form-label">
+                                <i class="bi bi-lock"></i> Password
+                            </label>
+                            <div style="position: relative;">
+                                <i class="bi bi-lock-fill" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #a00000;"></i>
+                                <input type="password" 
+                                       class="form-control" 
+                                       id="login_password" 
+                                       name="login_password" 
+                                       placeholder="Enter password"
+                                       style="padding-left: 2.8rem; padding-right: 2.8rem;">
+                                <button type="button" class="password-toggle" onclick="togglePasswordVisibility()" style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: #a00000; cursor: pointer;">
+                                    <i class="bi bi-eye-slash" id="loginPasswordToggleIcon"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">
+                                <i class=""></i> LOGIN
+                            </button>
+                        </div>
+
+                        <div style="text-align: center; margin-top: 1rem;">
+                            <a href="{{ url_for('forgot_password') }}" style="color: #667eea; text-decoration: none; font-size: 0.9rem;">
+                                <i class=""></i> Forgot Password?
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button for Registration -->
+                    <div id="registerSubmitBtn" class="d-grid" style="{% if show_login_form %}display: none;{% endif %}">
+                      
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Add EmailJS SDK -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+<script type="text/javascript">
+// Initialize EmailJS with your public key
+(function() {
+    // Replace with your EmailJS public key
+    emailjs.init("oTLaJaXjXtJicfpik");
+    
+    // Set form title based on whether we're showing login form
+    const showLoginForm = "{{ show_login_form|default('false') }}".toLowerCase() === 'true';
+    if (showLoginForm) {
+        showLogin();
+    }
+})();
+
+function showRegistration() {
+    // Update toggle buttons
+    document.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.closest('.toggle-btn').classList.add('active');
+    
+    // Show/hide sections
+    document.getElementById('registrationSection').style.display = 'block';
+    document.getElementById('registerSubmitBtn').style.display = 'grid';
+    document.getElementById('loginSection').style.display = 'none';
+}
+
+function showLogin() {
+    // Update toggle buttons
+    document.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.toggle-btn')[1].classList.add('active');
+    
+    // Show/hide sections
+    document.getElementById('registrationSection').style.display = 'none';
+    document.getElementById('registerSubmitBtn').style.display = 'none';
+    document.getElementById('loginSection').style.display = 'block';
+}
+
+function setRegistrationMode() {
+    document.getElementById('loginForm').onsubmit = function(e) {
+        // Allow form to submit normally for registration
+        return true;
+    };
+}
+
+function setLoginMode() {
+    document.getElementById('loginForm').onsubmit = function(e) {
+        // Allow form to submit normally for login
+        return true;
+    };
+}
+
+function generateOTP() {
+    // Generate 6-digit OTP
+    return Math.floor(100000 + Math.random() * 900000).toString();
+}
+
+function generateRandomUsername() {
+    // Generate random username: student_[8 random characters]
+    const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+    let username = 'student_';
+    for (let i = 0; i < 8; i++) {
+        username += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return username;
+}
+
+function generateRandomPassword() {
+    // Generate random password: 7 characters with uppercase, lowercase, digits
+    const uppercase = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const lowercase = 'abcdefghijklmnopqrstuvwxyz';
+    const digits = '0123456789';
+    const allChars = uppercase + lowercase + digits;
+    
+    let password = '';
+    password += uppercase[Math.floor(Math.random() * uppercase.length)];
+    password += lowercase[Math.floor(Math.random() * lowercase.length)];
+    password += digits[Math.floor(Math.random() * digits.length)];
+    
+    for (let i = 3; i < 7; i++) {
+        password += allChars[Math.floor(Math.random() * allChars.length)];
+    }
+    
+    // Shuffle password
+    password = password.split('').sort(() => Math.random() - 0.5).join('');
+    return password;
+}
+
+function sendVerificationCode() {
+    const firstName = document.getElementById('first_name').value;
+    const middleName = document.getElementById('middle_name').value;
+    const lastName = document.getElementById('last_name').value;
+    const email = document.getElementById('email').value;
+    const studentId = document.getElementById('student_id').value;
+    const program = document.getElementById('program').value;
+    const yearLevel = document.getElementById('year_level').value;
+    const section = document.getElementById('section').value;
+    const major = document.getElementById('major').value;
+    const agreeTerms = document.getElementById('agree_terms').checked;
+
+    if (!firstName || !lastName || !email || !studentId || !program || !yearLevel || !section || !major) {
+        alert('Please fill in all required fields.');
+        return;
+    }
+
+    if (!agreeTerms) {
+        alert('Please agree to the Terms and Conditions.');
+        return;
+    }
+
+    // Generate OTP, username, and password
+    const otp = generateOTP();
+    const username = generateRandomUsername();
+    const password = generateRandomPassword();
+
+    // Prepare email parameters for OTP email (registration template)
+    const templateParams = {
+        fullname: firstName + ' ' + lastName,
+        user_email: email,
+        otp_code: otp,
+        to_email: email,
+        to_name: firstName,
+        from_name: "CCS Voting System"
+    };
+
+    // Send OTP email using EmailJS (use registration template - sends OTP only)
+    emailjs.send('service_6zebqqk', 'template_o12gooo', templateParams)
+        .then(function(response) {
+            console.log('Email sent successfully:', response);
+            
+            // Send credentials to server
+            fetch('/register_student', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    first_name: firstName,
+                    middle_name: middleName,
+                    last_name: lastName,
+                    email: email,
+                    student_id: studentId,
+                    program: program,
+                    year_level: yearLevel,
+                    section: section,
+                    major: major,
+                    generated_otp: otp,
+                    username: username,
+                    password: password
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Registration successful! Your OTP has been sent to your email. Redirecting to OTP verification...');
+                    // Redirect to OTP verification page
+                    window.location.href = '/verify_otp?email=' + encodeURIComponent(email);
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error processing registration. Please try again.');
+            });
+        }, function(error) {
+            console.error('Email failed to send:', error);
+            alert('Error sending email: ' + (error.text || 'Please try again.'));
+        });
+}
+
+function togglePasswordVisibility() {
+    const passwordInput = document.getElementById('login_password');
+    const toggleIcon = document.getElementById('loginPasswordToggleIcon');
+    
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.classList.remove('bi-eye-slash');
+        toggleIcon.classList.add('bi-eye');
+    } else {
+        passwordInput.type = 'password';
+        toggleIcon.classList.remove('bi-eye');
+        toggleIcon.classList.add('bi-eye-slash');
+    }
+}
+
+function switchToLoginForm() {
+    const email = document.getElementById('email').value;
+    document.getElementById('registrationSection').style.display = 'none';
+    document.getElementById('registerSubmitBtn').style.display = 'none';
+    document.getElementById('loginSection').style.display = 'block';
+    document.getElementById('displayEmail').textContent = email;
+    document.getElementById('formTitle').textContent = 'LOGIN';
+}
+
+function goBackToRegister() {
+    document.getElementById('registrationSection').style.display = 'block';
+    document.getElementById('registerSubmitBtn').style.display = 'block';
+    document.getElementById('loginSection').style.display = 'none';
+    document.getElementById('formTitle').textContent = 'REGISTER & LOGIN';
+}
+
+function handleFormSubmit(event) {
+    const loginUsername = document.getElementById('login_username');
+    const loginPassword = document.getElementById('login_password');
+    const fullName = document.getElementById('full_name');
+    const studentId = document.getElementById('student_id');
+    
+    console.log('Form submit handler triggered');
+    console.log('Login section visible:', document.getElementById('loginSection').style.display !== 'none');
+    console.log('Login username value:', loginUsername.value);
+    console.log('Login password value:', loginPassword.value);
+    console.log('Full name value:', fullName.value);
+    console.log('Student ID value:', studentId.value);
+    
+    // Let the form submit normally
+    return true;
+}
+</script>
+{% endblock %}

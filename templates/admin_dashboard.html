@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - CCS Voting System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+    /* Sidebar Styles */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 250px;
+        background: white;
+        color: black;
+        padding: 20px;
+        box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+        z-index: 1000;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .logo-section {
+        text-align: center;
+        margin-bottom: 20px;
+        padding: 15px;
+        margin-top: 0;
+    }
+
+    .logo-section img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        margin-bottom: 10px;
+        border: 3px solid #ddd;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 5px 15px;
+        background-color: #28a745;
+        border-radius: 20px;
+        font-size: 14px;
+        color: white;
+    }
+
+    .status-badge i {
+        margin-right: 5px;
+    }
+
+    .voting-controls {
+        margin-top: 15px;
+        margin-bottom: 20px;
+    }
+
+    .control-btn {
+        width: 100%;
+        margin-bottom: 8px;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        font-weight: bold;
+        transition: all 0.3s;
+        font-size: 0.9rem;
+    }
+
+    .start-btn {
+        background-color: #28a745;
+        color: white;
+    }
+
+    .stop-btn {
+        background-color: #dc3545;
+        color: white;
+    }
+
+    .control-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .nav-links {
+        margin-top: 30px;
+        display: flex;
+        flex-direction: column;
+        max-height: calc(100vh - 350px);
+        overflow-y: auto;
+        padding-right: 10px;
+    }
+
+    .nav-links::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .nav-links::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 10px;
+    }
+
+    .nav-links::-webkit-scrollbar-thumb {
+        background: rgba(160, 0, 0, 0.3);
+        border-radius: 10px;
+    }
+
+    .nav-links::-webkit-scrollbar-thumb:hover {
+        background: rgba(160, 0, 0, 0.5);
+    }
+
+    .nav-links > *:not(:last-child) {
+        margin-bottom: 10px;
+    }
+
+    .nav-links > *:last-child {
+        margin-top: auto;
+        margin-bottom: 0px;
+    }
+
+    .sidebar .nav-link {
+        color: black;
+        padding: 12px 15px;
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+        transition: all 0.3s;
+        text-decoration: none;
+    }
+
+    .sidebar .nav-link i {
+        margin-right: 10px;
+        color: #FFD700;
+    }
+
+    .sidebar .nav-link:hover {
+        background-color: rgba(160, 0, 0, 0.1);
+        color: #a00000;
+    }
+
+    .sidebar .nav-link.logout-btn {
+        background-color: rgba(220, 53, 69, 0.9);
+        margin-top: auto;
+        color: white;
+    }
+
+    .sidebar .nav-link.logout-btn:hover {
+        background-color: rgba(220, 53, 69, 1);
+        transform: translateY(-2px);
+        color: white;
+    }
+
+    /* Header Styles */
+    .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 70px;
+        background: white;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        z-index: 500;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+    }
+
+    .header-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        margin-left: 0;
+        transition: margin-left 0.3s ease;
+    }
+
+    .header-toggle {
+        background: white;
+        color: black;
+        border: 2px solid #ddd;
+        padding: 10px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1.2rem;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        margin: 0;
+    }
+
+    .header-toggle:hover {
+        transform: scale(1.1);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        border-color: #a00000;
+        color: #a00000;
+    }
+
+    .header-title {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #333;
+        margin: 0;
+    }
+
+    .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    /* Notification Bell Styles */
+    .notification-bell {
+        position: relative;
+        font-size: 1.5rem;
+        color: #333;
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 5px;
+        transition: all 0.3s;
+    }
+
+    .notification-bell:hover {
+        color: #a00000;
+        transform: scale(1.1);
+    }
+
+    .notification-badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background-color: #dc3545;
+        color: white;
+        border-radius: 50%;
+        width: 22px;
+        height: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        font-weight: bold;
+        border: 2px solid white;
+    }
+
+    .notification-dropdown {
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        width: 350px;
+        max-height: 400px;
+        overflow-y: auto;
+        z-index: 1100;
+        display: none;
+    }
+
+    .notification-dropdown.active {
+        display: block;
+    }
+
+    .notification-header {
+        padding: 12px 15px;
+        border-bottom: 1px solid #eee;
+        font-weight: bold;
+        color: #333;
+        font-size: 0.95rem;
+    }
+
+    .notification-item {
+        padding: 12px 15px;
+        border-bottom: 1px solid #f0f0f0;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        font-size: 0.9rem;
+    }
+
+    .notification-item:hover {
+        background-color: #f8f9fa;
+    }
+
+    .notification-item.unread {
+        background-color: #fff3cd;
+    }
+
+    .notification-item-title {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 4px;
+    }
+
+    .notification-item-message {
+        color: #666;
+        font-size: 0.85rem;
+        margin-bottom: 4px;
+    }
+
+    .notification-item-time {
+        color: #999;
+        font-size: 0.8rem;
+    }
+
+    .notification-empty {
+        padding: 30px 15px;
+        text-align: center;
+        color: #999;
+        font-size: 0.9rem;
+    }
+
+    .notification-footer {
+        padding: 10px 15px;
+        text-align: center;
+        border-top: 1px solid #eee;
+        background-color: #f8f9fa;
+    }
+
+    .notification-footer a {
+        color: #a00000;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    .notification-footer a:hover {
+        text-decoration: underline;
+    }
+
+    /* Sidebar Toggle Button */
+    .sidebar-toggle {
+        display: none;
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        background: linear-gradient(to right, #a00000, #e68100);
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        z-index: 1001;
+        font-size: 1.2rem;
+        transition: all 0.3s;
+    }
+
+    .sidebar-toggle:hover {
+        transform: scale(1.1);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .sidebar.collapsed {
+        transform: translateX(-100%);
+    }
+
+    /* Overlay for mobile */
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 999;
+    }
+
+    .sidebar-overlay.active {
+        display: block;
+    }
+
+    /* Main Content Area */
+    .main-content {
+        margin-left: 0;
+        padding: 100px 20px 20px 20px;
+        transition: margin-left 0.3s ease;
+    }
+
+    @media (max-width: 768px) {
+        .sidebar-toggle {
+            display: none;
+        }
+
+        .header-toggle {
+            display: flex;
+        }
+
+        .main-content {
+            margin-left: 0;
+            padding-top: 100px;
+        }
+
+        .header-content {
+            margin-left: 0;
+        }
+    }
+</style>
+</head>
+<body>
+<!-- Header -->
+<div class="header">
+    <div class="header-content">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <button class="header-toggle" id="headerToggle" onclick="toggleSidebar()" style="margin: 0; display: flex;">
+                <i class="bi bi-list"></i>
+            </button>
+            <h1 class="header-title">Admin Dashboard</h1>
+        </div>
+        <div class="header-actions">
+            <div style="position: relative;">
+                <button class="notification-bell" id="notificationBell" onclick="toggleNotifications()">
+                    <i class="bi bi-bell"></i>
+                    <span class="notification-badge" id="notificationCount">3</span>
+                </button>
+
+                <!-- Notification Dropdown -->
+                <div class="notification-dropdown" id="notificationDropdown">
+                    <div class="notification-header">
+                        <i class="bi bi-bell"></i> Notifications
+                    </div>
+                    <div id="notificationList">
+                        <div class="notification-item unread">
+                            <div class="notification-item-title">Voting Status</div>
+                            <div class="notification-item-message">Voting is currently active. Students can now cast their votes.</div>
+                            <div class="notification-item-time">5 minutes ago</div>
+                        </div>
+                        <div class="notification-item unread">
+                            <div class="notification-item-title">New Student Registration</div>
+                            <div class="notification-item-message">5 new students have registered and verified their emails.</div>
+                            <div class="notification-item-time">2 hours ago</div>
+                        </div>
+                        <div class="notification-item unread">
+                            <div class="notification-item-title">System Update</div>
+                            <div class="notification-item-message">The voting system is running smoothly with no errors detected.</div>
+                            <div class="notification-item-time">1 day ago</div>
+                        </div>
+                    </div>
+                    <div class="notification-footer">
+                        <a href="#" onclick="clearNotifications(); return false;">Clear all notifications</a>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 5px;">
+                <span id="currentDate" style="color: #333; font-weight: 500; font-size: 0.95rem;"></span>
+                <span id="currentTime" style="color: #666; font-size: 0.9rem;"></span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sidebar Toggle Button -->
+<button class="sidebar-toggle" onclick="toggleSidebar()">
+    <i class="bi bi-list"></i>
+</button>
+
+<!-- Sidebar Overlay (for mobile) -->
+<div class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <div style="display: flex; justify-content: flex-end;">
+        <button class="btn btn-sm" onclick="closeSidebar()" style="background: none; border: none; color: #666; font-size: 1.5rem; padding: 0; cursor: pointer;">
+            <i class="bi bi-x-lg"></i>
+        </button>
+    </div>
+    <div class="logo-section">
+        <img src="{{ url_for('static', filename='images/SBOlogo.jpg') }}" alt="SBO Logo">
+        <div class="status-section">
+            <div class="status-badge">
+                <i class="bi bi-circle-fill"></i> Online
+            </div>
+        </div>
+    </div>
+
+    <div class="voting-controls" style="margin: 0px;">
+        <button class="control-btn start-btn" onclick="startVoting()">
+            <i class="bi bi-play-circle"></i> Start Voting
+        </button>
+        <button class="control-btn stop-btn" onclick="stopVoting()">
+            <i class="bi bi-stop-circle"></i> Stop Voting
+        </button>
+    </div>
+
+    <div class="nav-links" style ="margin: 0px;">
+        <a href="{{ url_for('admin_dashboard') }}" class="nav-link">
+            <i class="bi bi-house-door"></i> Dashboard
+        </a>
+        <a href="{{ url_for('manage_candidates') }}" class="nav-link">
+            <i class="bi bi-people"></i> Manage Candidates
+        </a>
+        <a href="{{ url_for('manage_students') }}" class="nav-link">
+            <i class="bi bi-person-lines-fill"></i> Manage Students
+        </a>
+        <a href="{{ url_for('view_results') }}" class="nav-link">
+            <i class="bi bi-graph-up"></i> Results
+        </a>
+       
+        <a href="{{ url_for('logout') }}" class="nav-link logout-btn">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+    </div>
+</div>
+
+<!-- Main Content Area -->
+<div class="main-content">
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Total Students</h5>
+                <p class="card-text display-4">{{ total_students }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Verified Students</h5>
+                <p class="card-text display-4">{{ verified_students }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Total Votes Cast</h5>
+                <p class="card-text display-4">{{ total_votes }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Students by Year Level</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="yearLevelChart" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header">
+                <h5 class="mb-0">Year Level Details</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Year Level</th>
+                                <th>Number of Students</th>
+                                <th>Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% set total = year_distribution.values() | sum %}
+                            {% for year in ['1st Year', '2nd Year', '3rd Year', '4th Year'] %}
+                            <tr>
+                                <td><strong>{{ year }}</strong></td>
+                                <td>{{ year_distribution[year] }}</td>
+                                <td>
+                                    {% if total > 0 %}
+                                        {{ "%.1f" | format((year_distribution[year] / total * 100)) }}%
+                                    {% else %}
+                                        0%
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0" style="font-size: 0.95rem;">Quick Actions</h5>
+            </div>
+            <div class="card-body" style="padding: 0.75rem;">
+                <div class="d-flex flex-column gap-2">
+                    <a href="{{ url_for('manage_students') }}" class="btn btn-primary btn-sm">
+                        <i class="bi bi-person-lines-fill"></i> Manage Students
+                    </a>
+                    <a href="{{ url_for('manage_candidates') }}" class="btn btn-success btn-sm">
+                        <i class="bi bi-people"></i> Manage Candidates
+                    </a>
+                    <a href="{{ url_for('view_results') }}" class="btn btn-info btn-sm">
+                        <i class="bi bi-graph-up"></i> View Results
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Update date and time
+    function updateDateTime() {
+        const now = new Date();
+        
+        // Format date
+        const options = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' };
+        const dateString = now.toLocaleDateString('en-US', options);
+        
+        // Format time in 12-hour format with AM/PM
+        const hours12 = now.getHours() % 12 || 12;
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const ampm = now.getHours() >= 12 ? 'pm' : 'am';
+        const timeString = `${hours12}:${minutes} ${ampm}`;
+        
+        document.getElementById('currentDate').textContent = dateString;
+        document.getElementById('currentTime').textContent = timeString;
+    }
+    
+    // Update date and time immediately and then every second
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+
+    function toggleSidebar() {
+        const sidebar = document.querySelector('.sidebar');
+        const overlay = document.querySelector('.sidebar-overlay');
+        const isActive = sidebar.classList.contains('active');
+        
+        if (isActive) {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        } else {
+            sidebar.classList.add('active');
+            overlay.classList.add('active');
+        }
+    }
+
+    function closeSidebar() {
+        const sidebar = document.querySelector('.sidebar');
+        const overlay = document.querySelector('.sidebar-overlay');
+        sidebar.classList.remove('active');
+        overlay.classList.remove('active');
+    }
+
+    // Close sidebar when a nav link is clicked (on mobile)
+    document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+        link.addEventListener('click', closeSidebar);
+    });
+
+    // Notification Functions
+    function toggleNotifications() {
+        const dropdown = document.getElementById('notificationDropdown');
+        dropdown.classList.toggle('active');
+    }
+
+    function closeNotifications() {
+        const dropdown = document.getElementById('notificationDropdown');
+        dropdown.classList.remove('active');
+    }
+
+    function clearNotifications() {
+        const notificationList = document.getElementById('notificationList');
+        notificationList.innerHTML = '<div class="notification-empty">No notifications</div>';
+        document.getElementById('notificationCount').textContent = '0';
+        document.getElementById('notificationCount').style.display = 'none';
+    }
+
+    // Close notification dropdown when clicking outside
+    document.addEventListener('click', function(event) {
+        const notificationBell = document.getElementById('notificationBell');
+        const notificationDropdown = document.getElementById('notificationDropdown');
+        
+        if (!notificationBell.contains(event.target) && !notificationDropdown.contains(event.target)) {
+            closeNotifications();
+        }
+    });
+
+    // Add notification (can be called with dynamic notifications)
+    function addNotification(title, message) {
+        const notificationList = document.getElementById('notificationList');
+        const notificationCount = document.getElementById('notificationCount');
+        
+        // Remove empty state if exists
+        const emptyState = notificationList.querySelector('.notification-empty');
+        if (emptyState) {
+            emptyState.remove();
+        }
+
+        // Create new notification item
+        const notificationItem = document.createElement('div');
+        notificationItem.className = 'notification-item unread';
+        notificationItem.innerHTML = `
+            <div class="notification-item-title">${title}</div>
+            <div class="notification-item-message">${message}</div>
+            <div class="notification-item-time">just now</div>
+        `;
+        
+        // Insert at the beginning
+        notificationList.insertBefore(notificationItem, notificationList.firstChild);
+        
+        // Update badge count
+        const currentCount = parseInt(notificationCount.textContent);
+        notificationCount.textContent = currentCount + 1;
+        notificationCount.style.display = 'flex';
+    }
+
+    function startVoting() {
+        if (confirm('Are you sure you want to start the voting process?')) {
+            fetch('{{ url_for("start_voting") }}', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Voting process has been started!');
+                        location.reload();
+                    } else {
+                        alert('Failed to start voting: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    alert('Error starting voting process');
+                    console.error('Error:', error);
+                });
+        }
+    }
+
+    function stopVoting() {
+        if (confirm('Are you sure you want to stop the voting process? This will end the election.')) {
+            fetch('{{ url_for("stop_voting") }}', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Voting process has been stopped!');
+                        location.reload();
+                    } else {
+                        alert('Failed to stop voting: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    alert('Error stopping voting process');
+                    console.error('Error:', error);
+                });
+        }
+    }
+
+    // Initialize Year Level Pie Chart
+    const yearLevelCtx = document.getElementById('yearLevelChart');
+    if (yearLevelCtx) {
+        const yearLevelData = {
+            labels: ['1st Year', '2nd Year', '3rd Year', '4th Year'],
+            datasets: [{
+                data: [
+                    {{ year_distribution['1st Year'] }},
+                    {{ year_distribution['2nd Year'] }},
+                    {{ year_distribution['3rd Year'] }},
+                    {{ year_distribution['4th Year'] }}
+                ],
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.8)',
+                    'rgba(54, 162, 235, 0.8)',
+                    'rgba(255, 206, 86, 0.8)',
+                    'rgba(75, 192, 192, 0.8)'
+                ],
+                borderColor: [
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 206, 86, 1)',
+                    'rgba(75, 192, 192, 1)'
+                ],
+                borderWidth: 2
+            }]
+        };
+        
+        new Chart(yearLevelCtx, {
+            type: 'doughnut',
+            data: yearLevelData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 15,
+                            font: {
+                                size: 13,
+                                weight: 'bold'
+                            }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                const percentage = ((context.parsed / total) * 100).toFixed(1);
+                                return context.label + ': ' + context.parsed + ' students (' + percentage + '%)';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

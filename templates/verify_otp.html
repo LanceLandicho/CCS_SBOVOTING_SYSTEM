@@ -1,0 +1,606 @@
+{% extends "base_header.html" %}
+
+{% block title %}Verify Your Account - CCS Voting System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+{% endblock %}
+
+{% block extra_styles %}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    background: linear-gradient(135deg, #855bafff 0%, #855bafff 100%);
+    display: flex;
+    flex-direction: column;
+    font-family: 'Poppins', sans-serif;
+}
+
+main {
+    background: linear-gradient(135deg, #855bafff 0%, #855bafff 100%);
+    padding-top: 80px;
+    padding-bottom: 80px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.verify-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.row {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    justify-content: center;
+}
+
+.col-md-6 {
+    width: 100%;
+    padding: 0 20px;
+}
+
+.card {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: white;
+    width: 100%;
+}
+
+.card-header {
+    background: linear-gradient(135deg, #a00000 0%, #e67e00 100%);
+    color: white;
+    padding: 2.5rem 2rem;
+    border: none;
+    text-align: center;
+}
+
+.card-header h2 {
+    font-weight: 800;
+    font-size: 2rem;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+.card-header p {
+    margin: 0.5rem 0 0 0;
+    font-size: 0.95rem;
+    opacity: 0.95;
+}
+
+.card-body {
+    padding: 2.5rem;
+}
+
+.otp-message {
+    color: #555;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.otp-message strong {
+    color: #a00000;
+    font-weight: 700;
+}
+
+.otp-instruction {
+    text-align: center;
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    font-size: 1rem;
+}
+
+.otp-inputs-container {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+}
+
+.otp-input {
+    width: 50px;
+    height: 60px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 2rem;
+    font-weight: 800;
+    text-align: center;
+    transition: all 0.3s ease;
+    color: #333;
+    background: #f8f9fa;
+}
+
+.otp-input:focus {
+    border-color: #a00000;
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(160, 0, 0, 0.25);
+    background: white;
+    transform: scale(1.05);
+}
+
+.otp-input::-webkit-outer-spin-button,
+.otp-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.otp-input[type=number] {
+    -moz-appearance: textfield;
+}
+
+.otp-input.filled {
+    border-color: #a00000;
+    color: #a00000;
+}
+
+.d-grid {
+    display: grid;
+    width: 100%;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #a00000, #e67e00);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 1rem 1.5rem;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    width: 100%;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(90deg, #8b0000, #cc6600);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(160, 0, 0, 0.4);
+    color: white;
+}
+
+.btn-primary:active {
+    transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.help-text {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.help-text a {
+    color: #a00000;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.help-text a:hover {
+    text-decoration: underline;
+}
+
+/* Hidden input to store OTP */
+#fullOtp {
+    display: none;
+}
+
+/* Tablet Devices (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .card {
+        max-width: 480px;
+    }
+
+    .col-md-6 {
+        max-width: 480px;
+    }
+
+    .card-header h2 {
+        font-size: 1.7rem;
+    }
+
+    .otp-inputs-container {
+        gap: 0.65rem;
+    }
+
+    .otp-input {
+        width: 45px;
+        height: 55px;
+        font-size: 1.8rem;
+    }
+}
+
+/* Mobile Devices (≤768px) */
+@media (max-width: 768px) {
+    main {
+        padding-top: 100px;
+        padding-bottom: 60px;
+    }
+
+    .col-md-6 {
+        padding: 0 12px;
+    }
+
+    .card {
+        max-width: 100%;
+    }
+
+    .card-header {
+        padding: 2rem 1.5rem;
+    }
+
+    .card-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .card-body {
+        padding: 1.75rem;
+    }
+
+    .otp-message {
+        font-size: 0.9rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .otp-instruction {
+        margin-bottom: 1.5rem;
+        font-size: 0.95rem;
+    }
+
+    .otp-inputs-container {
+        gap: 0.6rem;
+        margin-bottom: 2rem;
+    }
+
+    .otp-input {
+        width: 42px;
+        height: 52px;
+        font-size: 1.6rem;
+        border-radius: 10px;
+    }
+
+    .btn-primary {
+        padding: 0.9rem 1.25rem;
+        font-size: 0.95rem;
+    }
+
+    .help-text {
+        font-size: 0.85rem;
+        margin-top: 1.2rem;
+    }
+}
+
+/* Small Phones (≤480px) */
+@media (max-width: 480px) {
+    main {
+        padding-top: 120px;
+        padding-bottom: 80px;
+    }
+
+    .col-md-6 {
+        padding: 0 10px;
+    }
+
+    .card {
+        border-radius: 15px;
+    }
+
+    .card-header {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .card-header h2 {
+        font-size: 1.3rem;
+    }
+
+    .card-header p {
+        font-size: 0.85rem;
+    }
+
+    .card-body {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .otp-message {
+        font-size: 0.85rem;
+        margin-bottom: 1rem;
+    }
+
+    .otp-instruction {
+        margin-bottom: 1.25rem;
+        font-size: 0.9rem;
+    }
+
+    .otp-inputs-container {
+        gap: 0.5rem;
+        margin-bottom: 1.75rem;
+    }
+
+    .otp-input {
+        width: 38px;
+        height: 48px;
+        font-size: 1.4rem;
+        border-radius: 8px;
+        border: 2px solid #e0e0e0;
+    }
+
+    .btn-primary {
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .help-text {
+        font-size: 0.8rem;
+        margin-top: 1rem;
+    }
+}
+
+/* Extra Small Phones (≤375px) */
+@media (max-width: 375px) {
+    .card-header h2 {
+        font-size: 1.15rem;
+    }
+
+    .card-body {
+        padding: 1.25rem;
+    }
+
+    .otp-inputs-container {
+        gap: 0.4rem;
+    }
+
+    .otp-input {
+        width: 35px;
+        height: 44px;
+        font-size: 1.2rem;
+    }
+}
+{% endblock %}
+
+{% block content %}
+<div class="verify-container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Verify Your Account</h2>
+                </div>
+                <div class="card-body">
+                    <p class="otp-message">
+                        An OTP code has been sent to your email:<br>
+                        <strong>{{ email }}</strong>
+                    </p>
+                    
+                    <div class="otp-instruction">
+                        Enter Your OTP Code
+                    </div>
+
+                    <form id="otpForm" method="POST" action="{{ url_for('verify_otp') }}" onsubmit="handleOTPSubmit(event)">
+                        <input type="hidden" name="email" value="{{ email }}">
+                        <input type="hidden" id="fullOtp" name="otp">
+                        
+                        <div class="otp-inputs-container">
+                            <input type="number" class="otp-input" id="otp1" max="9" inputmode="numeric" maxlength="1" min="0">
+                            <input type="number" class="otp-input" id="otp2" max="9" inputmode="numeric" maxlength="1" min="0">
+                            <input type="number" class="otp-input" id="otp3" max="9" inputmode="numeric" maxlength="1" min="0">
+                            <input type="number" class="otp-input" id="otp4" max="9" inputmode="numeric" maxlength="1" min="0">
+                            <input type="number" class="otp-input" id="otp5" max="9" inputmode="numeric" maxlength="1" min="0">
+                            <input type="number" class="otp-input" id="otp6" max="9" inputmode="numeric" maxlength="1" min="0">
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary" id="verifyBtn">
+                                <i class=></i> Verify Code
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="help-text">
+                        Didn't receive the code? <a href="#">Resend Code</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+<script>
+// Initialize EmailJS
+(function() {
+    emailjs.init("oTLaJaXjXtJicfpik");
+})();
+
+// OTP Input Handler
+const otpInputs = document.querySelectorAll('.otp-input');
+const fullOtpInput = document.getElementById('fullOtp');
+const verifyBtn = document.getElementById('verifyBtn');
+
+// Add event listeners to all OTP inputs
+otpInputs.forEach((input, index) => {
+    input.addEventListener('input', (e) => {
+        // Only allow numbers
+        e.target.value = e.target.value.replace(/[^0-9]/g, '');
+        
+        // Move to next input if filled
+        if (e.target.value.length === 1) {
+            if (index < otpInputs.length - 1) {
+                otpInputs[index + 1].focus();
+            }
+            e.target.classList.add('filled');
+        } else {
+            e.target.classList.remove('filled');
+        }
+
+        // Update full OTP value
+        updateFullOtp();
+    });
+
+    input.addEventListener('keydown', (e) => {
+        // Handle backspace
+        if (e.key === 'Backspace' && e.target.value.length === 0) {
+            if (index > 0) {
+                otpInputs[index - 1].focus();
+            }
+        }
+
+        // Handle arrow keys
+        if (e.key === 'ArrowRight' && index < otpInputs.length - 1) {
+            otpInputs[index + 1].focus();
+        }
+        if (e.key === 'ArrowLeft' && index > 0) {
+            otpInputs[index - 1].focus();
+        }
+    });
+
+    input.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const pastedData = (e.clipboardData || window.clipboardData).getData('text');
+        const digits = pastedData.replace(/[^0-9]/g, '').split('');
+        
+        digits.forEach((digit, i) => {
+            if (index + i < otpInputs.length) {
+                otpInputs[index + i].value = digit;
+                otpInputs[index + i].classList.add('filled');
+            }
+        });
+
+        if (index + digits.length < otpInputs.length) {
+            otpInputs[index + digits.length].focus();
+        }
+
+        updateFullOtp();
+    });
+});
+
+function updateFullOtp() {
+    const otpValue = Array.from(otpInputs)
+        .map(input => input.value)
+        .join('');
+    
+    fullOtpInput.value = otpValue;
+
+    // Enable/disable verify button
+    if (otpValue.length === 6) {
+        verifyBtn.disabled = false;
+    } else {
+        verifyBtn.disabled = true;
+    }
+}
+
+function handleOTPSubmit(event) {
+    event.preventDefault();
+    
+    const otpValue = fullOtpInput.value;
+    const email = document.querySelector('input[name="email"]').value;
+
+    if (otpValue.length !== 6) {
+        alert('Please enter a valid 6-digit OTP code.');
+        return false;
+    }
+
+    // Disable verify button during submission
+    verifyBtn.disabled = true;
+    verifyBtn.textContent = 'Verifying...';
+
+    // Submit the form via fetch to get response data
+    fetch('/verify_otp', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: `email=${encodeURIComponent(email)}&otp=${encodeURIComponent(otpValue)}`
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Send credentials email via EmailJS
+            sendCredentialsEmail(data);
+        } else {
+            alert('Error: ' + data.message);
+            verifyBtn.disabled = false;
+            verifyBtn.textContent = 'Verify Code';
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error verifying OTP. Please try again.');
+        verifyBtn.disabled = false;
+        verifyBtn.textContent = 'Verify Code';
+    });
+
+    return false;
+}
+
+function sendCredentialsEmail(data) {
+    // Extract student data from response
+    const studentData = data.student_data || {};
+    
+    const templateParams = {
+        fullname: studentData.full_name || 'Student',
+        user_email: studentData.email,
+        username: studentData.username,
+        password: studentData.password,
+        to_email: studentData.email,
+        to_name: studentData.first_name || 'Student',
+        from_name: "CCS Voting System"
+    };
+
+    console.log('Sending credentials email with params:', templateParams);
+
+    // Send email using EmailJS
+    emailjs.send('service_6zebqqk', 'template_vs0iw6d', templateParams)
+        .then(function(response) {
+            console.log('Credentials email sent successfully:', response);
+            
+            alert('OTP verified successfully! Your login credentials have been sent to your email. Redirecting to login...');
+            
+            // Redirect to login page after 2 seconds
+            setTimeout(() => {
+                window.location.href = '/login?show_login_form=true';
+            }, 2000);
+        }, function(error) {
+            console.error('Email failed to send:', error);
+            alert('OTP verified! However, there was an issue sending credentials to email. Please check your email or contact support.');
+            
+            // Still redirect to login after error
+            setTimeout(() => {
+                window.location.href = '/login?show_login_form=true';
+            }, 3000);
+        });
+}
+
+// Auto-focus first input on page load
+window.addEventListener('load', () => {
+    otpInputs[0].focus();
+    updateFullOtp();
+});
+</script>
+{% endblock %}
