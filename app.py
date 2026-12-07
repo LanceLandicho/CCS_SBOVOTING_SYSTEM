@@ -165,8 +165,28 @@ def candidates():
 @app.route('/receipt')
 @student_login_required
 def receipt():
-    """Display voting receipt page."""
-    return render_template('receipt.html')
+    """Display official server-verified voting receipt for the logged-in student."""
+    student = get_current_student()
+    votes = Vote.query.filter_by(student_id=student.id).all()
+    if not student.has_voted and not votes:
+        flash('You have not cast your vote yet.', 'info')
+        return redirect(url_for('student_dashboard'))
+
+    grouped_votes = {pos: [] for pos in ALL_POSITIONS}
+    for v in votes:
+        cand = Candidate.query.get(v.candidate_id)
+        if cand and v.position in grouped_votes:
+            grouped_votes[v.position].append(cand.name)
+
+    voted_at = votes[0].timestamp if votes else None
+    receipt_code = f"CCS-{student.student_id}-{student.id:04d}"
+    return render_template(
+        'receipt.html',
+        student=student,
+        recorded_votes=grouped_votes,
+        voted_at=voted_at,
+        receipt_code=receipt_code,
+    )
 
 
 @app.route('/results')
@@ -617,7 +637,11 @@ def submit_vote():
 
         student.has_voted = True
         db.session.commit()
-        return jsonify({'success': True, 'message': 'Your vote has been recorded successfully!'})
+        return jsonify({
+            'success': True,
+            'message': 'Your vote has been recorded successfully!',
+            'redirect_url': url_for('receipt'),
+        })
     except Exception as e:
         db.session.rollback()
         print(f"Error in submit_vote: {e}")

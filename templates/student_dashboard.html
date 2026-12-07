@@ -302,9 +302,41 @@ button#submitBallot:active {
 
 {% block content %}
     {% if student.has_voted %}
-    <div class="alert alert-info">
-        <h4>Thank you for voting!</h4>
-        <p>Your vote has been recorded successfully.</p>
+    <div style="max-width: 640px; margin: 2rem auto; background: white; border-radius: 15px; padding: 2.5rem; box-shadow: 0 8px 25px rgba(0,0,0,0.1); text-align: center; border-top: 5px solid #a00000;">
+        <div style="width: 72px; height: 72px; margin: 0 auto 1.25rem; border-radius: 50%; background: linear-gradient(135deg, #a00000, #e68100); display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">
+            <i class="bi bi-shield-lock-fill"></i>
+        </div>
+        <h2 style="color: #8b0000; font-weight: 700; margin-bottom: 0.75rem;">Ballot Locked — Already Voted</h2>
+        <p style="color: #555; font-size: 1rem; margin-bottom: 1.5rem; line-height: 1.6;">
+            Thank you, <strong>{{ student.full_name }}</strong>! Your vote has already been recorded.
+            Each student account is strictly limited to <strong>one ballot per election</strong> and cannot vote again.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;">
+            <a href="{{ url_for('receipt') }}" style="background: linear-gradient(90deg, #a00000, #e68100); color: white; padding: 12px 26px; border-radius: 50px; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">
+                <i class="bi bi-receipt"></i> View My Receipt
+            </a>
+            <a href="{{ url_for('public_view_results') }}" style="background: #f8f9fa; color: #8b0000; border: 2px solid #8b0000; padding: 10px 24px; border-radius: 50px; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">
+                <i class="bi bi-graph-up"></i> Live Results
+            </a>
+            <a href="{{ url_for('logout') }}" style="background: #6c757d; color: white; padding: 12px 24px; border-radius: 50px; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+        </div>
+    </div>
+    {% elif not is_voting_active %}
+    <div style="max-width: 640px; margin: 2rem auto; background: white; border-radius: 15px; padding: 2.5rem; box-shadow: 0 8px 25px rgba(0,0,0,0.1); text-align: center; border-top: 5px solid #e68100;">
+        <div style="width: 72px; height: 72px; margin: 0 auto 1.25rem; border-radius: 50%; background: linear-gradient(135deg, #a00000, #e68100); display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">
+            <i class="bi bi-clock-history"></i>
+        </div>
+        <h2 style="color: #8b0000; font-weight: 700; margin-bottom: 0.75rem;">Voting is Currently Closed</h2>
+        <p style="color: #555; font-size: 1rem; margin-bottom: 1.5rem; line-height: 1.6;">
+            Hello, <strong>{{ student.full_name }}</strong>. The election ballot is not active right now.
+            Please check back once the election administrators open voting.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;">
+            <a href="{{ url_for('candidates') }}" style="background: linear-gradient(90deg, #a00000, #e68100); color: white; padding: 12px 26px; border-radius: 50px; text-decoration: none; font-weight: 600;">View Candidates</a>
+            <a href="{{ url_for('public_view_results') }}" style="background: #f8f9fa; color: #8b0000; border: 2px solid #8b0000; padding: 10px 24px; border-radius: 50px; text-decoration: none; font-weight: 600;">View Results</a>
+        </div>
     </div>
     {% else %}
     <h2>Cast Your Vote</h2>
@@ -401,28 +433,15 @@ button#submitBallot:active {
     <!-- Confirmation Modal -->
     <div id="confirmationModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; padding: 20px;">
         <div style="background: white; border-radius: 10px; padding: 30px; max-width: 500px; max-height: 80vh; overflow-y: auto; box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
-            <h3 style="color: #8b0000; margin-top: 0; margin-bottom: 20px; text-align: center;">Confirm Your Vote</h3>
+            <h3 style="color: #8b0000; margin-top: 0; margin-bottom: 10px; text-align: center;">Confirm Your Final Vote</h3>
+            <p style="color: #666; font-size: 0.88rem; text-align: center; margin-bottom: 16px;">
+                Once confirmed, your ballot is <strong>final and locked</strong>. You cannot edit or vote again.
+            </p>
             <div id="reviewSummary" style="margin-bottom: 20px; background: #f9f9f9; padding: 15px; border-radius: 8px; max-height: 300px; overflow-y: auto;"></div>
             <div style="display: flex; gap: 10px; justify-content: center;">
-                <button id="cancelBtn" style="background: #6c757d; color: white; border: none; padding: 10px 30px; border-radius: 5px; cursor: pointer; font-weight: 600;">Cancel</button>
-                <button id="confirmBtn" style="background: linear-gradient(90deg, #8b0000, #e67e00); color: white; border: none; padding: 10px 30px; border-radius: 5px; cursor: pointer; font-weight: 600;">Confirm </button>
+                <button id="cancelBtn" style="background: #6c757d; color: white; border: none; padding: 10px 30px; border-radius: 5px; cursor: pointer; font-weight: 600;">Review Ballot</button>
+                <button id="confirmBtn" style="background: linear-gradient(90deg, #8b0000, #e67e00); color: white; border: none; padding: 10px 30px; border-radius: 5px; cursor: pointer; font-weight: 600;">Submit Final Vote</button>
             </div>
-        </div>
-    </div>
-
-    <!-- Edit Vote Notification -->
-    <div id="editVoteNotification" style="display: none; position: fixed; bottom: 20px; right: 20px; background: white; border-radius: 10px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); z-index: 999; max-width: 350px; border-left: 4px solid #ffc107;">
-        <div style="display: flex; align-items: flex-start; gap: 12px;">
-            <i class="bi bi-pencil-square" style="font-size: 1.3rem; color: #ffc107; margin-top: 2px;"></i>
-            <div style="flex: 1;">
-                <h5 style="margin: 0 0 8px 0; color: #8b0000; font-weight: 700;">Want to Edit Your Vote?</h5>
-                <p style="margin: 0 0 12px 0; color: #555; font-size: 0.9rem;">You can still edit your selections before final submission.</p>
-                <div style="display: flex; gap: 8px;">
-                    <button id="editVoteBtn" style="background: linear-gradient(90deg, #8b0000, #e67e00); color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 0.85rem;">Edit Vote</button>
-                    <button id="dismissNotificationBtn" style="background: #e9ecef; color: #666; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 0.85rem;">Dismiss</button>
-                </div>
-            </div>
-            <button onclick="document.getElementById('editVoteNotification').style.display='none';" style="background: none; border: none; font-size: 1.2rem; color: #999; cursor: pointer; padding: 0; margin: -5px;">×</button>
         </div>
     </div>
   </main>
@@ -699,8 +718,7 @@ button#submitBallot:active {
         .then(response => response.json())
         .then(data => {
             if (data.success) {
-                // Show edit vote notification instead of immediate redirect
-                showEditVoteNotification();
+                window.location.href = data.redirect_url || '{{ url_for("receipt") }}';
             } else {
                 alert(data.message || 'Error submitting vote. Please try again.');
                 submitBtn.disabled = false;
@@ -715,41 +733,6 @@ button#submitBallot:active {
             submitBtn.style.opacity = '1';
             submitBtn.textContent = 'Submit';
         });
-    });
-
-    // Show edit vote notification
-    function showEditVoteNotification() {
-        const notification = document.getElementById('editVoteNotification');
-        notification.style.display = 'block';
-
-        // Auto-dismiss after 10 seconds
-        setTimeout(function() {
-            if (notification.style.display !== 'none') {
-                goToReceipt();
-            }
-        }, 10000);
-    }
-
-    // Edit vote button handler
-    document.getElementById('editVoteBtn').addEventListener('click', function() {
-        const notification = document.getElementById('editVoteNotification');
-        notification.style.display = 'none';
-        
-        // Re-enable submit button and scroll back to voting area
-        const submitBtn = document.getElementById('submitBallot');
-        submitBtn.disabled = false;
-        submitBtn.style.opacity = '1';
-        submitBtn.textContent = 'Submit';
-        
-        // Scroll to top to see the voting options
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        
-        alert('You can now edit your selections. Click Submit when ready.');
-    });
-
-    // Dismiss notification
-    document.getElementById('dismissNotificationBtn').addEventListener('click', function() {
-        goToReceipt();
     });
 
     // Function to go to receipt

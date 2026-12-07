@@ -1,391 +1,517 @@
-   
-   
 {% extends "base_header.html" %}
 
 {% block title %}Election Results - CCS Voting System{% endblock %}
 
 {% block extra_css %}
-<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 {% endblock %}
 
 {% block extra_styles %}
 body {
-    background: white;
+    background-color: #f4f5f7;
+    color: #212529;
     min-height: 100vh;
-   
-}
-
-.header {
-    background: linear-gradient(to right, #a00000, #e68100);
-    color: white;
-    padding: 2rem 0;
-    margin-bottom: 3rem;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    border-radius: 10px;
-}
-
-.header h1 {
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-}
-
-.header p {
-    font-size: 1.1rem;
-    opacity: 0.9;
 }
 
 .container-main {
-    max-width: 1400px;
+    max-width: 1200px;
     margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
+}
+
+.header {
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-left: 4px solid #8b0000;
+    border-radius: 8px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0 0 0.25rem 0;
+}
+
+.header p {
+    font-size: 0.95rem;
+    color: #555;
+    margin: 0;
+}
+
+.refresh-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.live-pill {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    color: #333;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #198754;
+}
+
+.toggle-refresh-btn {
+    background: #ffffff;
+    color: #8b0000;
+    border: 1px solid #8b0000;
+    padding: 0.4rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.toggle-refresh-btn:hover {
+    background: #8b0000;
+    color: #ffffff;
 }
 
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-    margin-bottom: 3rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.25rem;
 }
 
 .stat-card {
-    background: white;
-    padding: 2rem;
-    border-radius: 15px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-    text-align: center;
-    transition: transform 0.3s ease;
-}
-
-.stat-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 1.15rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
 }
 
 .stat-icon {
-    font-size: 3rem;
-    color: #a00000;
-    margin-bottom: 1rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    color: #8b0000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
 }
 
 .stat-number {
-    font-size: 2.5rem;
+    font-size: 1.6rem;
     font-weight: 700;
-    color: #333;
-    margin-bottom: 0.5rem;
+    color: #212529;
+    line-height: 1.15;
 }
 
 .stat-label {
-    color: #666;
-    font-size: 1rem;
+    color: #6c757d;
+    font-size: 0.85rem;
 }
 
-.results-container {
-    background: white;
-    border-radius: 15px;
-    padding: 2rem;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-    margin-bottom: 3rem;
+.filter-toolbar {
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 0.9rem 1.25rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    align-items: center;
+}
+
+.search-box {
+    position: relative;
+    flex: 1 1 260px;
+}
+
+.search-box i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 0.55rem 0.9rem 0.55rem 2.25rem;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: #8b0000;
+    box-shadow: 0 0 0 2px rgba(139, 0, 0, 0.12);
+}
+
+.position-filter-select {
+    flex: 0 1 280px;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: #212529;
+    background: #ffffff;
 }
 
 .positions-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 1.25rem;
 }
 
 .position-container {
-    background: white;
-    border: 2px solid #f0f0f0;
-    border-radius: 15px;
-    padding: 1.5rem;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease;
-}
-
-.position-container:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-}
-
-.position-title {
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: #a00000;
-    margin-bottom: 1.5rem;
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    overflow: hidden;
     display: flex;
-    align-items: center;
-    gap: 1rem;
+    flex-direction: column;
 }
 
-.position-icon {
-    width: 40px;
-    height: 40px;
-    background: linear-gradient(135deg, #a00000, #e67e00);
-    color: white;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-}
-
-.candidate-result {
+.position-header-bar {
+    background: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    padding: 0.9rem 1.15rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    padding: 1rem;
-    background: #f9f9f9;
-    border-radius: 8px;
-    margin-bottom: 0.75rem;
-    transition: transform 0.3s ease;
+    gap: 0.5rem;
 }
 
-.candidate-result:hover {
-    transform: translateX(5px);
-    background: #f0f0f0;
-}
-
-.candidate-rank {
-    font-size: 1.2rem;
+.position-title {
+    font-size: 1.05rem;
     font-weight: 700;
-    color: #a00000;
-    width: 40px;
-    text-align: center;
-    min-width: 40px;
+    color: #8b0000;
 }
 
-.candidate-info {
-    flex: 1;
+.position-total-pill {
+    color: #6c757d;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.position-body {
+    padding: 1rem 1.15rem;
+}
+
+.candidate-result {
+    padding: 0.7rem 0.85rem;
+    border-radius: 6px;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    margin-bottom: 0.65rem;
+}
+
+.candidate-result:last-child {
+    margin-bottom: 0;
+}
+
+.candidate-result.is-leading {
+    background: #ffffff;
+    border-color: #8b0000;
+    border-left-width: 3px;
+}
+
+.candidate-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+}
+
+.candidate-name-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.rank-badge {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #6c757d;
+    min-width: 20px;
+}
+
+.is-leading .rank-badge {
+    color: #8b0000;
 }
 
 .candidate-name {
-    font-size: 1rem;
     font-weight: 600;
-    color: #333;
+    color: #212529;
+    font-size: 0.96rem;
+    word-break: break-word;
+}
+
+.winner-badge {
+    background: #8b0000;
+    color: #ffffff;
+    padding: 0.12rem 0.45rem;
+    border-radius: 4px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    flex-shrink: 0;
+}
+
+.vote-metrics {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-shrink: 0;
+}
+
+.vote-count {
+    font-weight: 700;
+    color: #212529;
+    font-size: 0.95rem;
+}
+
+.vote-pct {
+    font-size: 0.82rem;
+    color: #6c757d;
 }
 
 .vote-bar-container {
     width: 100%;
-    background: #e0e0e0;
-    border-radius: 8px;
-    height: 20px;
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 4px;
     overflow: hidden;
-    position: relative;
-    margin-top: 0.5rem;
 }
 
 .vote-bar {
-    background: linear-gradient(90deg, #a00000, #e67e00);
     height: 100%;
-    transition: width 0.5s ease;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    padding-right: 8px;
-    color: white;
-    font-weight: 600;
-    font-size: 0.75rem;
-}
-
-.vote-count {
-    margin-left: 0.5rem;
-    font-weight: 700;
-    color: #a00000;
-    min-width: 50px;
-    text-align: right;
-    font-size: 1.1rem;
-}
-
-.winner-badge {
-    display: inline-block;
-    background: linear-gradient(135deg, #a00000, #e67e00);
-    color: white;
-    padding: 0.25rem 0.5rem;
-    border-radius: 15px;
-    font-size: 0.7rem;
-    font-weight: 600;
-    margin-left: 0.5rem;
+    background: #8b0000;
+    border-radius: 4px;
 }
 
 .no-candidates {
     text-align: center;
-    padding: 2rem;
-    color: #999;
-    font-size: 0.9rem;
-    background: #f9f9f9;
-    border-radius: 8px;
+    padding: 1.25rem;
+    color: #6c757d;
+    font-size: 0.92rem;
 }
 
 .no-results {
     text-align: center;
     padding: 3rem;
-    color: #999;
-    font-size: 1.1rem;
+    color: #6c757d;
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
 }
 
-.back-button {
-    display: inline-block;
-    background: linear-gradient(90deg, #a00000, #e67e00);
-    color: white;
-    padding: 10px 25px;
-    border-radius: 25px;
-    text-decoration: none;
-    font-weight: 600;
-    margin-bottom: 2rem;
-    transition: transform 0.3s ease;
-}
-
-.back-button:hover {
-    transform: scale(1.05);
-    color: white;
-}
-
-.total-votes-info {
-    background: linear-gradient(135deg, #a00000, #e67e00);
-    color: white;
-    padding: 1.5rem;
-    border-radius: 10px;
-    margin-bottom: 2rem;
-    text-align: center;
-}
-
-.total-votes-info p {
-    margin: 0.5rem 0;
-    font-size: 1.1rem;
-}
-
-.vote-percentage {
-    font-size: 0.9rem;
-    color: #999;
-    margin-top: 0.25rem;
-}
-
-@media (max-width: 768px) {
-    .header h1 {
-        font-size: 1.8rem;
-    }
-
-    .stats-grid {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-
+@media (max-width: 900px) {
+    .stats-grid,
     .positions-grid {
         grid-template-columns: 1fr;
-    }
-
-    .candidate-result {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .vote-bar-container {
-        width: 100%;
-    }
-
-    .position-title {
-        font-size: 1.3rem;
-    }
-
-    .vote-count {
-        min-width: 40px;
-        font-size: 1rem;
     }
 }
 {% endblock %}
 
 {% block content %}
 <div class="container-main">
-    <!-- Header -->
     <div class="header">
-        <div class="container">
-            <h1>
-                <i class="bi bi-graph-up"></i>
-                Election Results
-            </h1>
-            <p>CCS Student Body Organization 2025 Election</p>
+        <div>
+            <h1>Election Results</h1>
+            <p>CCS Student Body Organization Live Tally</p>
+        </div>
+        <div class="refresh-controls">
+            <span class="live-pill">
+                <span class="live-dot" id="liveDot"></span>
+                <span id="liveStatusText">Auto-refresh: 5s</span>
+            </span>
+            <button type="button" class="toggle-refresh-btn" id="toggleRefreshBtn" onclick="toggleAutoRefresh()">
+                Pause
+            </button>
         </div>
     </div>
 
-        <!-- Results Container -->
-        <div class="results-container">
-            <div class="positions-grid">
-                {% if results %}
-                    {% for position, candidates in results.items() %}
-                        <div class="position-container">
-                            <div class="position-title">
-                                <div class="position-icon">
-                                    <i class="bi bi-award"></i>
-                                </div>
-                                <span>
-                                    {{ position }}
-                                    {% if position == "Student Operation Organizer" %}(2){% endif %}
-                                    {% if position == "IT Representative" %}(2){% endif %}
-                                    {% if position == "CS Representative" %}(2){% endif %}
-                                    {% if position == "IS Representative" %}(2){% endif %}
-                                </span>
-                            </div>
-
-                            {% if candidates %}
-                                {% if total_votes > 0 %}
-                                    {% set max_votes = candidates | map(attribute='votes_count') | max %}
-                                    {% for candidate in candidates | sort(attribute='votes_count', reverse=True) %}
-                                        <div class="candidate-result">
-                                            <div class="candidate-rank">
-                                                {% if candidate.votes_count == max_votes and max_votes > 0 %}
-                                                    🥇
-                                                {% endif %}
-                                            </div>
-                                            <div class="candidate-info" style="width: 100%;">
-                                                <div class="candidate-name">{{ candidate.name }}</div>
-                                                <div class="vote-bar-container">
-                                                    <div class="vote-bar" style="width: {% if max_votes > 0 %}{{ (candidate.votes_count / max_votes) * 100 }}{% else %}0{% endif %}%;">
-                                                        {% if candidate.votes_count > 0 %}
-                                                            {{ ((candidate.votes_count / total_votes) * 100) | round(1) }}%
-                                                        {% endif %}
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="vote-count">
-                                                {{ candidate.votes_count }}
-                                            </div>
-                                            {% if candidate.votes_count == max_votes and max_votes > 0 %}
-                                                <div class="winner-badge">LEADING</div>
-                                            {% endif %}
-                                        </div>
-                                    {% endfor %}
-                                {% else %}
-                                    <div class="no-candidates">
-                                        No votes cast yet
-                                    </div>
-                                {% endif %}
-                            {% else %}
-                                <div class="no-candidates">
-                                    No candidates registered
-                                </div>
-                            {% endif %}
-                        </div>
-                    {% endfor %}
-                {% else %}
-                    <div class="no-results">
-                        <i class="bi bi-inbox" style="font-size: 3rem; margin-bottom: 1rem; display: block;"></i>
-                        <p>No election results available yet.</p>
-                        <p style="font-size: 0.9rem; margin-top: 1rem;">Voting results will appear here once the election begins.</p>
-                    </div>
-                {% endif %}
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-people"></i></div>
+            <div>
+                <div class="stat-number">{{ total_students }}</div>
+                <div class="stat-label">Registered Students</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-check2-square"></i></div>
+            <div>
+                <div class="stat-number">{{ total_votes }}</div>
+                <div class="stat-label">Total Position Votes Cast</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-award"></i></div>
+            <div>
+                <div class="stat-number">{{ results|length if results else 0 }}</div>
+                <div class="stat-label">Elective Positions</div>
             </div>
         </div>
     </div>
+
+    <div class="filter-toolbar">
+        <div class="search-box">
+            <i class="bi bi-search"></i>
+            <input type="text" id="resultsSearch" placeholder="Search position or candidate..." oninput="filterResultsView()">
+        </div>
+        <select id="resultsPositionFilter" class="position-filter-select" onchange="filterResultsView()">
+            <option value="">All Positions ({{ results|length if results else 0 }})</option>
+            {% if results %}
+                {% for position in results.keys() %}
+                <option value="{{ position }}">{{ position }}</option>
+                {% endfor %}
+            {% endif %}
+        </select>
+    </div>
+
+    {% if results %}
+        <div class="positions-grid" id="positionsGrid">
+            {% for position, candidates in results.items() %}
+                {% set pos_total = candidates | sum(attribute='votes_count') %}
+                <div class="position-container" data-position="{{ position }}">
+                    <div class="position-header-bar">
+                        <div class="position-title">
+                            {{ position }}
+                            {% if position in ["Student Operation Organizer", "IT Representative", "CS Representative", "IS Representative"] %}(2){% endif %}
+                        </div>
+                        <span class="position-total-pill">{{ pos_total }} vote{{ 's' if pos_total != 1 else '' }}</span>
+                    </div>
+
+                    <div class="position-body">
+                        {% if candidates %}
+                            {% set max_votes = candidates | map(attribute='votes_count') | max %}
+                            {% for candidate in candidates | sort(attribute='votes_count', reverse=True) %}
+                                {% set is_leading = (candidate.votes_count == max_votes and max_votes > 0) %}
+                                {% set pct = ((candidate.votes_count / pos_total) * 100) if pos_total > 0 else 0 %}
+                                <div class="candidate-result {% if is_leading %}is-leading{% endif %}" data-candidate="{{ candidate.name|lower }}">
+                                    <div class="candidate-row-top">
+                                        <div class="candidate-name-wrap">
+                                            <span class="rank-badge">#{{ loop.index }}</span>
+                                            <span class="candidate-name">{{ candidate.name }}</span>
+                                            {% if is_leading %}
+                                                <span class="winner-badge">LEADING</span>
+                                            {% endif %}
+                                        </div>
+                                        <div class="vote-metrics">
+                                            <span class="vote-count">{{ candidate.votes_count }}</span>
+                                            <span class="vote-pct">({{ pct | round(1) }}%)</span>
+                                        </div>
+                                    </div>
+                                    <div class="vote-bar-container">
+                                        <div class="vote-bar" style="width: {{ pct }}%;"></div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="no-candidates">
+                                No candidates registered for this position.
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="no-results">
+            <i class="bi bi-inbox" style="font-size: 2.5rem; margin-bottom: 0.75rem; display: block; color: #8b0000;"></i>
+            <p>No election results available yet.</p>
+        </div>
+    {% endif %}
 </div>
 {% endblock %}
 
 {% block extra_js %}
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-    // Auto-refresh results every 5 seconds
-    setTimeout(function() {
-        location.reload();
-    }, 5000);
+let autoRefreshEnabled = true;
+let refreshTimer = setTimeout(() => {
+    if (autoRefreshEnabled) location.reload();
+}, 5000);
+
+function toggleAutoRefresh() {
+    autoRefreshEnabled = !autoRefreshEnabled;
+    const btn = document.getElementById('toggleRefreshBtn');
+    const statusText = document.getElementById('liveStatusText');
+    const dot = document.getElementById('liveDot');
+
+    if (autoRefreshEnabled) {
+        btn.textContent = 'Pause';
+        statusText.textContent = 'Auto-refresh: 5s';
+        dot.style.display = 'inline-block';
+        refreshTimer = setTimeout(() => {
+            if (autoRefreshEnabled) location.reload();
+        }, 5000);
+    } else {
+        clearTimeout(refreshTimer);
+        btn.textContent = 'Resume';
+        statusText.textContent = 'Paused';
+        dot.style.display = 'none';
+    }
+}
+
+function filterResultsView() {
+    const query = (document.getElementById('resultsSearch').value || '').trim().toLowerCase();
+    const selectedPos = document.getElementById('resultsPositionFilter').value;
+    const cards = document.querySelectorAll('.position-container');
+
+    cards.forEach(card => {
+        const pos = card.getAttribute('data-position') || '';
+        const matchesPos = !selectedPos || pos === selectedPos;
+        if (!matchesPos) {
+            card.style.display = 'none';
+            return;
+        }
+
+        if (!query) {
+            card.style.display = '';
+            return;
+        }
+
+        const posMatches = pos.toLowerCase().includes(query);
+        const candEls = card.querySelectorAll('.candidate-result');
+        let anyCandMatches = false;
+        candEls.forEach(el => {
+            if ((el.getAttribute('data-candidate') || '').includes(query)) {
+                anyCandMatches = true;
+            }
+        });
+
+        card.style.display = (posMatches || anyCandMatches) ? '' : 'none';
+    });
+}
 </script>
 {% endblock %}

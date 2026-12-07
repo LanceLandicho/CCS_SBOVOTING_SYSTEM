@@ -169,14 +169,21 @@ class VotingSystemTestCase(unittest.TestCase):
         self.assertEqual(del_c.status_code, 200)
         self.assertTrue(del_c.get_json()['success'])
 
-        # Login as student while voting is INACTIVE
+        # Login as student while voting is INACTIVE -> shows closed state, no ballot
         self.client.get('/logout')
         self.client.post('/login', data={
             'login_username': 'janedoe',
             'login_password': 'ResetPassword123',
         })
+        closed_dash = self.client.get('/student_dashboard')
+        self.assertIn(b'Voting is Currently Closed', closed_dash.data)
         inactive_vote = self.client.post('/submit_vote', data={'President': str(pres_id)})
         self.assertEqual(inactive_vote.status_code, 400)
+
+        # Before voting, /receipt redirects back to /student_dashboard
+        early_receipt = self.client.get('/receipt', follow_redirects=False)
+        self.assertEqual(early_receipt.status_code, 302)
+        self.assertIn('/student_dashboard', early_receipt.headers['Location'])
 
         # Admin starts voting
         self.client.get('/logout')
@@ -192,7 +199,22 @@ class VotingSystemTestCase(unittest.TestCase):
             'IT Representative': [str(it1_id), str(it2_id)],
         })
         self.assertEqual(vote_resp.status_code, 200)
-        self.assertTrue(vote_resp.get_json()['success'])
+        vote_json = vote_resp.get_json()
+        self.assertTrue(vote_json['success'])
+        self.assertEqual(vote_json['redirect_url'], '/receipt')
+
+        # Server-verified /receipt shows recorded candidate names & receipt ID
+        receipt_page = self.client.get('/receipt')
+        self.assertEqual(receipt_page.status_code, 200)
+        self.assertIn(b'Alice Pres', receipt_page.data)
+        self.assertIn(b'Bob IT 1', receipt_page.data)
+        self.assertIn(b'Carol IT 2', receipt_page.data)
+
+        # Revisiting /student_dashboard shows Ballot Locked (cannot vote twice)
+        locked_dash = self.client.get('/student_dashboard')
+        self.assertEqual(locked_dash.status_code, 200)
+        self.assertIn(b'Ballot Locked', locked_dash.data)
+        self.assertNotIn(b'id="submitBallot"', locked_dash.data)
 
         # Verify all 3 votes recorded and counts incremented
         with app.app_context():
@@ -203,6 +225,7 @@ class VotingSystemTestCase(unittest.TestCase):
         # Double voting rejected
         double_vote = self.client.post('/submit_vote', data={'President': str(pres_id)})
         self.assertEqual(double_vote.status_code, 400)
+        self.assertIn('already voted', double_vote.get_json()['message'].lower())
 
     def test_06_superadmin_operations_and_sync(self):
         self.client.get('/logout')

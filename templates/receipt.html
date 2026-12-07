@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SBO Elections 2024 | Voting Receipt</title>
+  <title>SBO Elections 2026 | Voting Receipt</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/typography.css') }}">
 
   <style>
     :root {
@@ -251,88 +252,61 @@
     </div>
 
     <div class="date-time">
-      <strong>Date:</strong> <span id="receiptDate"></span> <br>
-      <strong>Time:</strong> <span id="receiptTime"></span>
+      <strong>Receipt ID:</strong> <span class="receipt-ref">{{ receipt_code }}</span> <br>
+      <strong>Voter:</strong> {{ student.full_name }} ({{ student.student_id }}) <br>
+      <strong>Date:</strong> <span id="receiptDate">{{ voted_at.strftime('%m/%d/%Y') if voted_at else '' }}</span> <br>
+      <strong>Time:</strong> <span id="receiptTime">{{ voted_at.strftime('%I:%M:%S %p') if voted_at else '' }}</span>
     </div>
 
     <!-- ✅ Candidate Sections -->
     <div class="candidate-container" id="candidatesList">
-      <!-- Candidates will be populated here by JavaScript -->
+      {% for position, selected_names in recorded_votes.items() %}
+      <div class="candidate-section">
+        <h3>{{ position }}</h3>
+        {% if selected_names %}
+          {% for cand_name in selected_names %}
+          <p class="candidate"><span class="circle"></span> {{ cand_name }}</p>
+          {% endfor %}
+        {% else %}
+          <p class="candidate" style="color: #999; font-style: italic;">Abstained / Skipped</p>
+        {% endif %}
+      </div>
+      {% endfor %}
     </div>
 
     <!-- ✅ Footer Text -->
     <div class="receipt-footer">
-      This is your official voting receipt. Please keep it for your records.<br>
+      This is your official voting receipt. Your ballot is now locked (1 vote per student).<br>
       Your vote has been securely recorded and will be counted in the final tally.
     </div>
   </div>
 
   <!-- ✅ Bottom Buttons -->
   <div class="bottom-buttons">
-    <button class="btn btn-home" onclick="window.location.href='{{ url_for('home') }}'">
-      🏠 Go to Home
+    <button class="btn btn-home" onclick="window.location.href='{{ url_for('public_view_results') }}'">
+      📊 View Results
+    </button>
+    <button class="btn btn-home" onclick="window.location.href='{{ url_for('logout') }}'">
+      🔒 Logout
     </button>
   </div>
 
   <script>
-    // Get voting data from sessionStorage
-    const votingData = JSON.parse(sessionStorage.getItem('votingData')) || {};
-    
-    // Set date and time
+    // Clear any temporary client-side ballot cache after official receipt is rendered
+    sessionStorage.removeItem('votingData');
+    {% if not voted_at %}
     const now = new Date();
-    document.getElementById('receiptDate').textContent = now.toLocaleDateString('en-US', { 
-      year: 'numeric', 
-      month: '2-digit', 
-      day: '2-digit' 
+    document.getElementById('receiptDate').textContent = now.toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
     });
-    document.getElementById('receiptTime').textContent = now.toLocaleTimeString('en-US', { 
-      hour: '2-digit', 
+    document.getElementById('receiptTime').textContent = now.toLocaleTimeString('en-US', {
+      hour: '2-digit',
       minute: '2-digit',
       second: '2-digit'
     });
-
-    // Fetch candidates data and display voting receipt
-    fetch('{{ url_for("get_candidates") }}')
-      .then(response => response.json())
-      .then(candidates => {
-        const candidatesList = document.getElementById('candidatesList');
-        const positions = {};
-
-        // Group candidates by position
-        candidates.forEach(candidate => {
-          if (!positions[candidate.position]) {
-            positions[candidate.position] = [];
-          }
-          positions[candidate.position].push(candidate);
-        });
-
-        // Display each position and its selected candidates
-        Object.keys(positions).forEach(position => {
-          const section = document.createElement('div');
-          section.className = 'candidate-section';
-          section.innerHTML = `<h3>${position}</h3>`;
-
-          // Get selected candidates for this position
-          const selectedIds = votingData[position];
-          if (selectedIds) {
-            const ids = Array.isArray(selectedIds) ? selectedIds : [selectedIds];
-            ids.forEach(id => {
-              const candidate = candidates.find(c => c.id == id);
-              if (candidate) {
-                const candidateDiv = document.createElement('p');
-                candidateDiv.className = 'candidate';
-                candidateDiv.innerHTML = `<span class="circle"></span> ${candidate.name}`;
-                section.appendChild(candidateDiv);
-              }
-            });
-          }
-
-          candidatesList.appendChild(section);
-        });
-      })
-      .catch(error => {
-        console.error('Error loading candidates:', error);
-      });
+    {% endif %}
   </script>
 
 </body>
