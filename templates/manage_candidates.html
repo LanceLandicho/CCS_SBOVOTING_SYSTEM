@@ -776,8 +776,25 @@
 
     function deleteCandidate(candidateId) {
         if (confirm('Are you sure you want to delete this candidate?')) {
-            // Implementation for deleting candidate
-            console.log('Delete candidate:', candidateId);
+            fetch(`/admin/delete_candidate/${candidateId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Candidate deleted successfully!');
+                    location.reload();
+                } else {
+                    alert('Error deleting candidate: ' + data.message);
+                }
+            })
+            .catch(error => {
+                alert('Error deleting candidate');
+                console.error('Error:', error);
+            });
         }
     }
     </script>
